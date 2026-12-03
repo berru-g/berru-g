@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Trader - Surveillance Liquidations & ANT</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --panel: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --accent: #f78166;
+            --green: #3fb950;
+            --red: #f85149;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            line-height: 1.5;
+        }
+        h1, h2, h3 { font-weight: 600; margin-bottom: 10px; }
+        h1 { font-size: 1.5rem; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 25px; }
+        h2 { font-size: 1.1rem; color: var(--accent); margin-top: 25px; border-left: 3px solid var(--accent); padding-left: 10px; }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-top: 15px;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .link-list { list-style: none; }
+        .link-list li { margin-bottom: 12px; }
+        .link-list a {
+            display: flex;
+            align-items: center;
+            color: #58a6ff;
+            text-decoration: none;
+            background: rgba(88, 166, 255, 0.1);
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .link-list a:hover {
+            background: rgba(88, 166, 255, 0.2);
+            border-color: #58a6ff;
+        }
+        .link-list a::before {
+            content: "↗";
+            margin-right: 10px;
+            font-weight: bold;
+            opacity: 0.7;
+        }
+
+        .alert-box {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid var(--red);
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .alert-box strong { color: var(--red); }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-green { background: rgba(63, 185, 80, 0.2); color: var(--green); border: 1px solid var(--green); }
+        .badge-red { background: rgba(248, 81, 73, 0.2); color: var(--red); border: 1px solid var(--red); }
+
+        .note {
+            font-size: 0.85rem;
+            color: #8b949e;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🛡️ Dashboard de Surveillance des Liquidations & ANT</h1>
+    <p style="margin-bottom: 20px; color: #8b949e;">Ce tableau de bord centralise les sources pour anticiper les cascades de liquidations. Utilisez les iframes pour le contexte visuel et les liens pour l'analyse granulaire.</p>
+
+    <h2>🔥 Carte des Liquidations en Direct (Heatmap)</h2>
+    <div class="grid-container">
+        <!-- CoinGlass Heatmap -->
+        <div class="card">
+            <h3>CoinGlass (Vue Globale)</h3>
+            <p class="note">La heatmap la plus complète. Les zones claires au-dessus du prix = liquidations de shorts (cibles potentielles).</p>
+            <div class="iframe-container">
+                <!-- Iframe CoinGlass Liquidation Heatmap BTC -->
+                <iframe src="https://www.coinglass.com/LiquidationHeatMap/BTC" allowfullscreen></iframe>
+            </div>
+            <ul class="link-list" style="margin-top: 15px;">
+                <li><a href="https://www.coinglass.com/LiquidationHeatMap/BTC" target="_blank">Ouvrir la Heatmap BTC complète</a></li>
+                <li><a href="https://www.coinglass.com/currencies/ANT" target="_blank">Liquidations spécifiques ANT sur CoinGlass</a></li>
+            </ul>
+        </div>
+
+        <!-- CoinAnk Heatmap -->
+        <div class="card">
+            <h3>CoinAnk (Modèle Alternatif)</h3>
+            <p class="note">Utile pour comparer les modèles de liquidation. Parfois plus précis sur les altcoins.</p>
+            <div class="iframe-container">
+                <!-- Iframe CoinAnk -->
+                <iframe src="https://coinank.com/chart/derivatives/liq-heat-map" allowfullscreen></iframe>
+            </div>
+            <ul class="link-list" style="margin-top: 15px;">
+                <li><a href="https://coinank.com/chart/derivatives/liq-heat-map" target="_blank">Ouvrir CoinAnk Heatmap</a></li>
+                <li><a href="https://coinank.com/liqHeatMapChart/solusdt/1d" target="_blank">Exemple de Heatmap sur un Altcoin (SOL)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>📈 Graphique de Prix & Niveaux Clés (ANT)</h2>
+    <div class="grid-container">
+        <div class="card" style="grid-column: 1 / -1;">
+            <h3>Graphique TradingView (ANTUSDT)</h3>
+            <p class="note">Surveillez la zone de liquidation des shorts (vers 109-114$). Une mèche longue au-dessus de cette zone sans volume = signal de fatigue.</p>
+            <div class="iframe-container" style="height: 500px;">
+                <!-- Iframe TradingView Chart -->
+                <iframe src="https://s.tradingview.com/widgetembed/?symbol=BITMART:ANTUSDT&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Europe%2FParis&studies_overrides=%7B%7D&overrides=%7B%7D&enabled_features=%5B%5D&disabled_features=%5B%5D&locale=fr" allowfullscreen></iframe>
+            </div>
+            <ul class="link-list" style="margin-top: 15px;">
+                <li><a href="https://www.tradingview.com/symbols/ANTUSDT/" target="_blank">Ouvrir ANTUSDT sur TradingView (Plein écran)</a></li>
+                <li><a href="https://www.tradingview.com/symbols/ANTUSDT/technicals/" target="_blank">Analyse Technique ANT (Signaux)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>⚡ Alertes & Bot Telegram (Hyperdash)</h2>
+    <div class="grid-container">
+        <div class="card">
+            <h3>Commandes du Bot Telegram</h3>
+            <p class="note">Cliquez sur le lien pour ouvrir le bot. Utilisez ces commandes pour des données instantanées sans ouvrir de graphique.</p>
+            <ul class="link-list">
+                <li><a href="https://t.me/hyperdash_bot" target="_blank">Ouvrir @hyperdash_bot</a></li>
+                <li><a href="https://t.me/hyperdashflows" target="_blank">Canal Public : Liquidations en direct (Flows)</a></li>
+            </ul>
+            <div class="alert-box">
+                <strong>Commandes à taper dans le bot :</strong>
+                <ul style="margin-left: 20px; margin-top: 5px; font-family: monospace; font-size: 0.9rem;">
+                    <li><code>/liqmap</code> → Voir la carte des liquidations (5% autour du prix)</li>
+                    <li><code>/liq</code> → Niveaux de liquidation rapides</li>
+                    <li><code>/alert liq ANT 1% 10m</code> → Alerte si 10M$ de liquidations à 1% du prix</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Données de Financement & Open Interest</h3>
+            <p class="note">Un taux de financement négatif + OI en hausse = carburant pour un short squeeze.</p>
+            <ul class="link-list">
+                <li><a href="https://www.coinglass.com/currencies/ANT" target="_blank">CoinGlass : Taux de financement & OI (ANT)</a></li>
+                <li><a href="https://www.coinglass.com/currencies/ANT/indicators" target="_blank">Indicateurs avancés ANT (RSI, Volume)</a></li>
+                <li><a href="https://hyperdash.com" target="_blank">Hyperdash (Plateforme Web)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 8px; text-align: center; color: #8b949e; font-size: 0.9rem;">
+        <p><strong>Rappel de gestion du risque :</strong> Ne shortez pas l'impulsion. Attendez la confirmation de la fatigue (mèche longue, baisse de volume) à la zone de liquidation (109-114$). Le stop-loss doit être placé au-dessus de la mèche de liquidation, pas à un chiffre rond arbitraire.</p>
+    </div>
+
+</body>
+</html>

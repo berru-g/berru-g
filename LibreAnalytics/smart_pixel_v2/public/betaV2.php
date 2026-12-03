@@ -15,6 +15,7 @@ session_start();
 // - iframe de gestion produit du shop
 // par berru-g de la V0.1 en 2020 puis avec Mistral (best ia) pour les version suivantes (2026)
 
+// PREDICTION BTC : 52k en decembre 2026, rebond vers 50k en mars 2027
 
 // --- Vérification de l'authentification ---
 require_once __DIR__ . '/../includes/config.php';
@@ -1242,6 +1243,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                 <div class="wallet-hero" id="portfolio-total"></div>
                                 <div id="crypto-prices"></div>
                             </div>
+                            </div>
+                            
                             <div class="card">
                                 <div class="card-body tv-holder">
                                     <div class="tradingview-widget-container">
@@ -1270,8 +1273,15 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        
                         <br>
+                        <iframe
+                            src="https://pumpglass.com/fr/heatmap/SOLUSDT"
+                            title="compare trade with ..."
+                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
                         <p><a href="https://www.phoenix.trade/?ghost=4Yi7CxFrdsthpzWyLUoK4vLjsZyHm7QzEuHRi84x3HqT" class="ghost-btn">Phoenix.trade</a></p>
                         <iframe
                             src="https://gael-berru.com/tool/day-trading.html"
@@ -1280,6 +1290,7 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             loading="lazy"
                             allowfullscreen>
                         </iframe>
+
                     </section>
                 </div>
 
@@ -2058,8 +2069,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             // ===== WALLET CRYPTO =====
             const tokenHoldings = {
                 bitcoin: 0,
-                solana: 6.1,
-                sui: 1702,
+                solana: 1.5,
+                sui: 1720,
                 'usd-coin': 0,
                 'render-token': 0,
             };

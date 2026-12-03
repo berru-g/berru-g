@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatoueur·euse - Ink & Scroll</title>
+    <style>
+        /* Import des polices */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A1929; /* Bleu nuit profond */
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* Barre de progression */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B6B, #4ECDC4);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Conteneur vidéo fixe */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        #scrollVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.2);
+        }
+
+        /* Overlay avec motif tatouage */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(10, 25, 41, 0.3) 0%, rgba(10, 25, 41, 0.7) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Motif de fond inspiré encre */
+        .video-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z' stroke='rgba(255,255,255,0.03)' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Timeline indicator */
+        .video-timeline {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 4;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .timeline-percent {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #FF6B6B;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        /* Conteneur principal */
+        .content-wrapper {
+            position: relative;
+            z-index: 3;
+            min-height: 600vh; /* Ajustez selon durée vidéo */
+            pointer-events: none;
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            pointer-events: none;
+        }
+
+        .section-content {
+            max-width: 1300px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background-color: rgba(10, 25, 41, 0);
+            backdrop-filter: blur(2px);
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            pointer-events: auto;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .section-content:hover {
+            box-shadow: 0 30px 60px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-manual {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            color: #FF6B6B;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+
+        .logo-manual span {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            display: block;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+
+        /* Typographie */
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 6rem;
+            color: white;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            text-shadow: 4px 4px 0 #FF6B6B;
+            letter-spacing: -2px;
+        }
+
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6B6B, transparent);
+        }
+
+        h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #FF6B6B;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-family: 'Inter', sans-serif;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Grille artistes */
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .artist-card {
+            text-align: center;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .artist-card:hover {
+            border-color: #FF6B6B;
+            transform: translateY(-5px);
+        }
+
+        .artist-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 2px solid #FF6B6B;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .artist-avatar svg {
+            width: 80px;
+            height: 80px;
+            fill: #FF6B6B;
+            opacity: 0.8;
+        }
+
+        /* GALERIE PHOTO INTERACTIVE */
+        .gallery-container {
+            margin: 3rem 0;
+        }
+
+        .gallery-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border-radius: 30px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #FF6B6B;
+            border-color: #FF6B6B;
+            color: black;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: #FF6B6B;
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-item-category {
+            font-size: 0.8rem;
+            color: #FF6B6B;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* MODAL DE ZOOM */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            pointer-events: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: 2px solid #FF6B6B;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+
+        .modal-close:hover {
+            color: #FF6B6B;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 20px;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .modal-nav:hover {
+            opacity: 1;
+            color: #FF6B6B;
+        }
+
+        .modal-nav.prev {
+            left: -60px;
+        }
+
+        .modal-nav.next {
+            right: -60px;
+        }
+
+        /* Styles pour tatouages */
+        .style-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .style-tag {
+            background: rgba(255, 107, 107, 0.2);
+            border: 1px solid #FF6B6B;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #FF6B6B;
+        }
+
+        /* Citation */
+        .quote-block {
+            font-size: 2rem;
+            font-family: 'Caveat', cursive;
+            color: white;
+            line-height: 1.4;
+            padding: 2rem;
+            border-left: 3px solid #FF6B6B;
+            margin: 2rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #FF6B6B;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-content {
+                padding: 1.5rem;
+            }
+            
+            .modal-nav {
+                font-size: 2rem;
+            }
+            
+            .modal-nav.prev {
+                left: 10px;
+            }
+            
+            .modal-nav.next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de progression -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Conteneur vidéo fixe -->
+    <div class="video-container">
+        <video id="scrollVideo" muted playsinline loop>
+           
+            <source src="https://github.com/berru-g/berru-g/raw/refs/heads/main/img/jeanjean2024.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+
+    <!-- Timeline indicator -->
+    <div class="video-timeline" id="timelineIndicator">
+        <span class="timeline-percent" id="videoPercent">0%</span>
+        <span style="font-size: 0.9rem;">de l'encre</span>
+    </div>
+
+    <!-- MODAL ZOOM -->
+    <div class="modal" id="galleryModal">
+        <button class="modal-close" id="closeModal">&times;</button>
+        <button class="modal-nav prev" id="prevImage">‹</button>
+        <button class="modal-nav next" id="nextImage">›</button>
+        <div class="modal-content" id="modalContent">
+            <img src="" alt="Tatouage en gros plan" id="modalImage">
+        </div>
+    </div>
+
+    <!-- Contenu scrollable -->
+    <div class="content-wrapper" id="contentWrapper">
+        <!-- Section 1 - Accueil -->
+        <section class="section">
+            <div class="section-content">
+                <header class="header">
+                    <div class="logo-manual">
+                        Ink & Soul
+                        <span>TATTOO STUDIO</span>
+                    </div>
+                    <nav class="nav-links">
+                        <a href="#artists">Artistes</a>
+                        <a href="#gallery">Galerie</a>
+                        <a href="#styles">Styles</a>
+                        <a href="#contact">Contact</a>
+                    </nav>
+                </header>
+                
+                <h1>L'art sous<br>la peau</h1>
+                <p style="max-width: 600px;">Chaque tatouage raconte une histoire unique. Faites défiler pour découvrir l'encre qui prend vie sous vos doigts.</p>
+                
+                <div class="style-tags">
+                    <span class="style-tag">Traditional</span>
+                    <span class="style-tag">Blackwork</span>
+                    <span class="style-tag">Dotwork</span>
+                    <span class="style-tag">Aquarelle</span>
+                    <span class="style-tag">Geometric</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 - Artistes -->
+        <section class="section" id="artists">
+            <div class="section-content">
+                <h2>Nos artistes</h2>
+                <div class="artists-grid">
+                    <div class="artist-card">
+                        <div class="artist-avatar">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M5 20 L19 20 L17 14 L7 14 L5 20" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M12 12 L12 16" stroke="#FF6B6B" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>Luna Black</h3>
+                        <p>Spécialiste blackwork et dotwork. 8 ans d'expérience.</p>
+                    </div>
+                    <div class="artist-card">
+                        <div class="artist-avatar">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M5 20 L19 20 L17 14 L7 14 L5 20" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M8 12 L16 12" stroke="#FF6B6B" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>Mike Ink</h3>
+                        <p>Maître du traditional et old school. 15 ans de carrière.</p>
+                    </div>
+                    <div class="artist-card">
+                        <div class="artist-avatar">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M5 20 L19 20 L17 14 L7 14 L5 20" fill="none" stroke="#FF6B6B" stroke-width="1.5"/>
+                                <path d="M12 12 L12 16 M8 14 L16 14" stroke="#FF6B6B" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <h3>Sarah Colors</h3>
+                        <p>Experte en aquarelle et néo-traditionnel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 - Galerie interactive -->
+        <section class="section" id="gallery">
+            <div class="section-content">
+                <h2>Galerie</h2>
+                <p>Cliquez sur les photos pour zoomer • Filtrez par style</p>
+                
+                <div class="gallery-container">
+                    <div class="gallery-filters">
+                        <button class="filter-btn active" data-filter="all">Tous</button>
+                        <button class="filter-btn" data-filter="blackwork">Blackwork</button>
+                        <button class="filter-btn" data-filter="traditional">Traditional</button>
+                        <button class="filter-btn" data-filter="aquarelle">Aquarelle</button>
+                        <button class="filter-btn" data-filter="geometric">Geometric</button>
+                    </div>
+
+                    <div class="gallery-grid" id="galleryGrid">
+                        <!-- Les photos seront générées en JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4 - Philosophie & Styles -->
+        <section class="section" id="styles">
+            <div class="section-content">
+                <h2>Notre encre</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h3>Blackwork</h3>
+                        <p>Jeux d'ombres et de contrastes. L'élégance du noir profond pour des pièces intemporelles.</p>
+                    </div>
+                    <div>
+                        <h3>Traditional</h3>
+                        <p>Lignes épaisses, couleurs vives. L'héritage du tatouage américain revisité.</p>
+                    </div>
+                    <div>
+                        <h3>Dotwork</h3>
+                        <p>Précision millimétrique, dégradés par points. La patience au service du détail.</p>
+                    </div>
+                </div>
+
+                <div class="quote-block">
+                    "Le tatouage n'est pas juste de l'encre, c'est une cicatrice qu'on choisit d'embellir."
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5 - Contact & Booking -->
+        <section class="section" id="contact">
+            <div class="section-content">
+                <h2>Prendre rendez-vous</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h3>Studio</h3>
+                        <p>12 Rue de l'Encre<br>75011 Paris<br>Métro Voltaire</p>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <p>contact@inkandsoul.fr<br>+33 (0)1 43 45 67 89<br>Instagram @inkandsoul</p>
+                    </div>
+                    <div>
+                        <h3>Horaires</h3>
+                        <p>Mar - Sam : 11h - 20h<br>Dim - Lun : Fermé<br>Sur rendez-vous uniquement</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 2rem 0;">
+                    <button style="background: #FF6B6B; border: none; color: black; padding: 1rem 3rem; font-size: 1.2rem; cursor: pointer; font-weight: 600; transition: transform 0.3s;" 
+                            onmouseover="this.style.transform='scale(1.05)'" 
+                            onmouseout="this.style.transform='scale(1)'">
+                        BOOKER UNE SÉANCE
+                    </button>
+                </div>
+
+                <footer class="footer">
+                    <div class="social-links">
+                        <a href="#">Instagram</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">Pinterest</a>
+                        <a href="#">TikTok</a>
+                    </div>
+                    <p>© 2026 Ink & Soul Tattoo - Tous droits réservés</p>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ========== CONTRÔLE VIDÉO AU SCROLL ==========
+        const video = document.getElementById('scrollVideo');
+        const progressBar = document.getElementById('progressBar');
+        const videoPercent = document.getElementById('videoPercent');
+
+        function updateVideoOnScroll() {
+            if (!video.duration) return;
+
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollProgress = scrollTop / scrollHeight;
+
+            progressBar.style.width = (scrollProgress * 100) + '%';
+            
+            const videoTime = scrollProgress * video.duration;
+            if (Math.abs(video.currentTime - videoTime) > 0.1) {
+                video.currentTime = videoTime;
+            }
+
+            videoPercent.textContent = Math.round(scrollProgress * 100) + '%';
+        }
+
+        video.addEventListener('loadedmetadata', function() {
+            console.log('Vidéo chargée, durée:', video.duration);
+            updateVideoOnScroll();
+        });
+
+        window.addEventListener('scroll', function() {
+            requestAnimationFrame(updateVideoOnScroll);
+        }, { passive: true });
+
+        // ========== GALERIE PHOTOS DYNAMIQUE ==========
+        const galleryData = [
+            { src: 'https://images.unsplash.com/photo-1598371839696-5c3bb7b3593c?w=400&q=80', category: 'blackwork', title: 'Dragon blackwork', artist: 'Luna' },
+            { src: 'https://images.unsplash.com/photo-1611500380325-19a72c6ac2e5?w=400&q=80', category: 'traditional', title: 'Rose traditionnelle', artist: 'Mike' },
+            { src: 'https://images.unsplash.com/photo-1549277513-f1b32fe1f8f5?w=400&q=80', category: 'aquarelle', title: 'Phoenix aquarelle', artist: 'Sarah' },
+            { src: 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=400&q=80', category: 'geometric', title: 'Mandala géométrique', artist: 'Luna' },
+            { src: 'https://images.unsplash.com/photo-1562962230-16e4623d36e6?w=400&q=80', category: 'blackwork', title: 'Lion blackwork', artist: 'Luna' },
+            { src: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=400&q=80', category: 'traditional', title: 'Ancre old school', artist: 'Mike' },
+            { src: 'https://images.unsplash.com/photo-1611500380152-f4b8b98d1c5f?w=400&q=80', category: 'aquarelle', title: 'Poisson koi', artist: 'Sarah' },
+            { src: 'https://images.unsplash.com/photo-1607462109225-6b64ae6dd3f3?w=400&q=80', category: 'geometric', title: 'Wolf géométrique', artist: 'Luna' },
+            { src: 'https://images.unsplash.com/photo-1611500380152-f4b8b98d1c5f?w=400&q=80', category: 'blackwork', title: 'Serpent dotwork', artist: 'Luna' }
+        ];
+
+        const galleryGrid = document.getElementById('galleryGrid');
+        const modal = document.getElementById('galleryModal');
+        const modalImage = document.getElementById('modalImage');
+        const closeModal = document.getElementById('closeModal');
+        const prevBtn = document.getElementById('prevImage');
+        const nextBtn = document.getElementById('nextImage');
+
+        let currentFilter = 'all';
+        let currentImages = [];
+        let currentIndex = 0;
+
+        // Générer la galerie
+        function renderGallery(filter = 'all') {
+            const filtered = filter === 'all' 
+                ? galleryData 
+                : galleryData.filter(img => img.category === filter);
+            
+            currentImages = filtered;
+            
+            galleryGrid.innerHTML = filtered.map((img, index) => `
+                <div class="gallery-item" data-index="${index}" data-category="${img.category}">
+                    <img src="${img.src}" alt="${img.title}" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-category">${img.category}</div>
+                        <div>${img.title}</div>
+                        <div style="font-size:0.8rem; opacity:0.7;">par ${img.artist}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Ajouter les événements de clic
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const index = parseInt(item.dataset.index);
+                    openModal(index);
+                });
+            });
+        }
+
+        // Ouvrir le modal
+        function openModal(index) {
+            currentIndex = index;
+            modalImage.src = currentImages[index].src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fermer le modal
+        function closeModalFunc() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navigation
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % currentImages.length;
+            modalImage.src = currentImages[currentIndex].src;
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+            modalImage.src = currentImages[currentIndex].src;
+        }
+
+        // Filtres
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderGallery(currentFilter);
+            });
+        });
+
+        // Événements modal
+        closeModal.addEventListener('click', closeModalFunc);
+        nextBtn.addEventListener('click', nextImage);
+        prevBtn.addEventListener('click', prevImage);
+
+        // Fermer avec Echap
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModalFunc();
+            if (e.key === 'ArrowRight' && modal.classList.contains('active')) nextImage();
+            if (e.key === 'ArrowLeft' && modal.classList.contains('active')) prevImage();
+        });
+
+        // Clic hors image pour fermer
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModalFunc();
+        });
+
+        // Initialiser la galerie
+        renderGallery();
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        console.log('Landing page tatoueur prête !');
+    </script>
+</body>
+</html>
