@@ -477,16 +477,29 @@ function fetchJsonCached(string $url, string $cacheFile, int $ttl): ?array
 // 1) « Un jour comme aujourd'hui » — Wikipédia FR
 $onThisDay = null;
 $wikiMonths = [
-    1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin',
-    7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'
+    1 => 'janvier',
+    2 => 'février',
+    3 => 'mars',
+    4 => 'avril',
+    5 => 'mai',
+    6 => 'juin',
+    7 => 'juillet',
+    8 => 'août',
+    9 => 'septembre',
+    10 => 'octobre',
+    11 => 'novembre',
+    12 => 'décembre'
 ];
 $wikiPage = (int) date('j') . '_' . $wikiMonths[(int) date('n')];
 $wikiBase = 'https://fr.wikipedia.org/w/api.php';
 
 $otdSecRaw = fetchJsonCached(
     $wikiBase . '?' . http_build_query([
-        'action' => 'parse', 'page' => $wikiPage, 'prop' => 'sections',
-        'format' => 'json', 'formatversion' => 2,
+        'action' => 'parse',
+        'page' => $wikiPage,
+        'prop' => 'sections',
+        'format' => 'json',
+        'formatversion' => 2,
     ]),
     __DIR__ . '/cache_otd_sections_' . date('Ymd') . '.json',
     21600
@@ -507,8 +520,12 @@ if (is_array($otdSecRaw)) {
 if ($otdSection !== null) {
     $otdEvRaw = fetchJsonCached(
         $wikiBase . '?' . http_build_query([
-            'action' => 'parse', 'page' => $wikiPage, 'section' => $otdSection,
-            'prop' => 'wikitext', 'format' => 'json', 'formatversion' => 2,
+            'action' => 'parse',
+            'page' => $wikiPage,
+            'section' => $otdSection,
+            'prop' => 'wikitext',
+            'format' => 'json',
+            'formatversion' => 2,
         ]),
         __DIR__ . '/cache_otd_events_' . date('Ymd') . '.json',
         21600
@@ -692,24 +709,79 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             }
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scrollbar-color: var(--surface-3) transparent; -webkit-text-size-adjust: 100%; }
-        body { font-family: var(--font); font-size: 14px; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-        ::selection { background: var(--violet); color: var(--bg); }
-        :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; border-radius: 4px; }
-        a { color: inherit; text-decoration: none; }
-        button { font: inherit; color: inherit; }
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-color: var(--surface-3) transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            font-size: 14px;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::selection {
+            background: var(--violet);
+            color: var(--bg);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--violet);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-3);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .num {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.01em;
+        }
 
         /* ===== LAYOUT : SIDEBAR + CONTENU ===== */
-        .layout { display: flex; min-height: 100vh; }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
 
         .sidebar {
             position: fixed;
-            top: 0; left: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            bottom: 0;
             width: var(--sidebar-w);
             background: var(--surface);
             border-right: 1px solid var(--border-soft);
@@ -730,9 +802,15 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             letter-spacing: -0.01em;
         }
 
-        .sidebar-brand i { color: var(--violet); }
+        .sidebar-brand i {
+            color: var(--violet);
+        }
 
-        .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 10px 16px; }
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 10px 16px;
+        }
 
         .sidebar-nav .nav-group {
             font-size: 10.5px;
@@ -756,293 +834,1375 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             transition: background var(--t-fast), color var(--t-fast);
         }
 
-        .sidebar-nav a i { width: 16px; text-align: center; font-size: 13px; color: var(--text-3); transition: color var(--t-fast); }
-        .sidebar-nav a:hover { background: var(--surface-2); color: var(--text); }
-        .sidebar-nav a:hover i { color: var(--violet); }
-        .sidebar-nav a.active { background: var(--surface-3); color: var(--text); font-weight: 600; }
-        .sidebar-nav a.active i { color: var(--violet); }
-
-        .sidebar-foot { padding: 12px 16px; border-top: 1px solid var(--border-soft); font-size: 11px; color: var(--text-3); }
-
-        .content { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
-
-        /* Burger mobile */
-        .sidebar-toggle { display: none; }
-
-        @media (max-width: 900px) {
-            .sidebar { transform: translateX(-100%); box-shadow: var(--shadow); }
-            .sidebar.open { transform: translateX(0); }
-            .content { margin-left: 0; }
-            .sidebar-toggle { display: inline-flex; }
+        .sidebar-nav a i {
+            width: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-3);
+            transition: color var(--t-fast);
         }
 
-        .shell { max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
-        @media (min-width: 720px) { .shell { padding: 0 32px 80px; } }
+        .sidebar-nav a:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .sidebar-nav a:hover i {
+            color: var(--violet);
+        }
+
+        .sidebar-nav a.active {
+            background: var(--surface-3);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .sidebar-nav a.active i {
+            color: var(--violet);
+        }
+
+        .sidebar-foot {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 11px;
+            color: var(--text-3);
+        }
+
+        .content {
+            flex: 1;
+            margin-left: var(--sidebar-w);
+            min-width: 0;
+        }
+
+        /* Burger mobile */
+        .sidebar-toggle {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: var(--shadow);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: inline-flex;
+            }
+        }
+
+        .shell {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px 64px;
+        }
+
+        @media (min-width: 720px) {
+            .shell {
+                padding: 0 32px 80px;
+            }
+        }
 
         /* ===== TOPBAR ===== */
         .topbar {
-            position: sticky; top: 0; z-index: 50;
+            position: sticky;
+            top: 0;
+            z-index: 50;
             background: var(--topbar-bg);
             backdrop-filter: blur(12px) saturate(1.4);
             -webkit-backdrop-filter: blur(12px) saturate(1.4);
             border-bottom: 1px solid var(--border-soft);
         }
 
-        .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        @media (min-width: 720px) { .topbar-inner { padding: 0 32px; } }
-        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .topbar-inner {
+                padding: 0 32px;
+            }
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         .tb-btn {
-            display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px;
-            font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent;
-            border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-2);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
             transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast);
         }
-        .tb-btn:hover, .tb-btn[aria-expanded="true"] { color: var(--text); border-color: var(--surface-3); background: var(--surface-2); }
-        .tb-btn i { font-size: 13px; }
 
-        .status-chip { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.04em; }
-        .status-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(139, 127, 250, 0.14); animation: pulse 2.4s ease-in-out infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
-        @media (max-width: 560px) { .status-chip { display: none; } }
+        .tb-btn:hover,
+        .tb-btn[aria-expanded="true"] {
+            color: var(--text);
+            border-color: var(--surface-3);
+            background: var(--surface-2);
+        }
+
+        .tb-btn i {
+            font-size: 13px;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--text-3);
+            letter-spacing: 0.04em;
+        }
+
+        .status-chip::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(139, 127, 250, 0.14);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.85);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .status-chip {
+                display: none;
+            }
+        }
 
         /* ===== POPOVERS ===== */
         .pop {
-            position: absolute; right: 0; top: calc(100% + 8px);
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
             width: min(240px, calc(100vw - 32px));
-            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-            box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(-4px);
-            transition: opacity var(--t-fast), transform var(--t-fast), visibility var(--t-fast); z-index: 60;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity var(--t-fast), transform var(--t-fast), visibility var(--t-fast);
+            z-index: 60;
         }
-        .pop.open { opacity: 1; visibility: visible; transform: translateY(0); }
 
-        .menu-anchor { position: relative; }
-        .cmd-menu, .menu-nav { min-width: 264px; overflow: hidden; }
-        .cmd-menu a, .menu-nav a {
-            display: flex; align-items: center; gap: 12px; padding: 11px 16px; font-size: 13.5px; font-weight: 500;
-            border-bottom: 1px solid var(--border-soft); min-height: 44px;
+        .pop.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-anchor {
+            position: relative;
+        }
+
+        .cmd-menu,
+        .menu-nav {
+            min-width: 264px;
+            overflow: hidden;
+        }
+
+        .cmd-menu a,
+        .menu-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            font-size: 13.5px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-soft);
+            min-height: 44px;
             transition: background var(--t-fast), color var(--t-fast);
         }
-        .cmd-menu a:last-child, .menu-nav a:last-child { border-bottom: none; }
-        .cmd-menu a i, .menu-nav a i { width: 16px; text-align: center; color: var(--text-3); font-size: 13px; transition: color var(--t-fast); }
-        .cmd-menu a:hover, .menu-nav a:hover { background: var(--surface-2); color: var(--violet); }
-        .cmd-menu a:hover i, .menu-nav a:hover i { color: var(--violet); }
 
-        /* ===== EN-TÊTE + PÉRIODE ===== */
-        .page-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 28px 0 20px; }
-        .page-head h1, .page-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-        .page-head .meta { font-size: 13px; color: var(--text-3); margin-top: 4px; }
-
-        .period-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 2px; }
-        .period-switch a { font-size: 13px; font-weight: 500; min-width: 44px; padding: 6px 12px; text-align: center; color: var(--text-3); border-radius: 6px; transition: color var(--t-fast), background var(--t-fast); }
-        .period-switch a:hover { color: var(--text); }
-        .period-switch a.active { background: var(--surface-3); color: var(--text); font-weight: 600; }
-
-        /* ===== SECTIONS / ONGLETS ===== */
-        .section { margin-bottom: 36px; scroll-margin-top: 76px; }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; animation: fadeIn var(--t-med); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-
-        .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-        .section-head h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-        .section-head .hint { font-size: 12.5px; color: var(--text-3); }
-
-        /* ===== KPI ===== */
-        .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-        @media (max-width: 1020px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 520px) { .kpi-strip { grid-template-columns: 1fr; gap: 10px; } }
-
-        .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 18px 14px; position: relative; overflow: hidden; transition: border-color var(--t-fast); }
-        .kpi:hover { border-color: var(--surface-3); }
-        .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-        .kpi-label { font-size: 13px; color: var(--text-2); display: inline-flex; align-items: center; gap: 8px; }
-        .kpi-label i { font-size: 12px; color: var(--text-3); }
-        .delta { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-        .delta.up { color: var(--green); background: var(--green-soft); }
-        .delta.down { color: var(--red); background: var(--red-soft); }
-        .delta.flat { color: var(--text-3); background: var(--surface-2); }
-        .kpi-value { font-size: clamp(24px, 3.2vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
-        .kpi-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
-        .kpi .spark { height: 42px; margin-top: 12px; }
-
-        /* ===== CARTES ===== */
-        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-        .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--border-soft); }
-        .card-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
-        .card-title i { color: var(--text-3); font-size: 13px; }
-        .card-body { padding: 18px; }
-        .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        @media (max-width: 1020px) { .duo { grid-template-columns: 1fr; } }
-
-        /* ===== WALLET ===== */
-        .wallet-hero { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px; background: linear-gradient(180deg, var(--surface-2), var(--surface)); border-bottom: 1px solid var(--border-soft); }
-        .wallet-hero .label { font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
-        .wallet-hero .total { font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-        .wallet-hero .invested { font-size: 12px; color: var(--text-3); margin-top: 6px; }
-        .wallet-hero .pnl-box { text-align: right; }
-        .wallet-hero .pnl { font-size: 16px; font-weight: 700; }
-        .wallet-hero .pnl.positive { color: var(--green); }
-        .wallet-hero .pnl.negative { color: var(--red); }
-        .wallet-hero .pnl-pct { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; margin-bottom: 6px; }
-        .wallet-hero .pnl-pct.positive { color: var(--green); background: var(--green-soft); }
-        .wallet-hero .pnl-pct.negative { color: var(--red); background: var(--red-soft); }
-        .wallet-hero .pnl-label { display: block; font-size: 11px; color: var(--text-3); }
-
-        #crypto-prices { display: flex; flex-direction: column; }
-        .crypto-item { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--border-soft); transition: background var(--t-fast); }
-        .crypto-item:last-child { border-bottom: none; }
-        .crypto-item:hover { background: var(--surface-2); }
-        .crypto-item img { width: 34px; height: 34px; border-radius: 50%; }
-        .crypto-item .name { display: flex; flex-direction: column; min-width: 0; }
-        .crypto-item .symbol { font-weight: 600; font-size: 14px; }
-        .crypto-item .symbol a { color: inherit; text-decoration: none; }
-        .crypto-item .symbol a:hover { text-decoration: underline; }
-        .crypto-item .price { font-size: 12.5px; color: var(--text-3); }
-        .crypto-item .holdings { display: flex; flex-direction: column; text-align: right; }
-        .crypto-item .holdings .amount { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
-        .crypto-item .holdings .value { font-size: 14px; font-weight: 600; }
-        .crypto-item .change { font-size: 13px; font-weight: 600; min-width: 68px; text-align: right; }
-        .crypto-item .change.positive { color: var(--green); }
-        .crypto-item .change.negative { color: var(--red); }
-        @media (max-width: 460px) {
-            .crypto-item { grid-template-columns: 34px 1fr auto; gap: 10px; }
-            .crypto-item .holdings { display: none; }
-            .crypto-item img { width: 30px; height: 30px; }
+        .cmd-menu a:last-child,
+        .menu-nav a:last-child {
+            border-bottom: none;
         }
 
-        .ghost-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: color var(--t-fast), border-color var(--t-fast); }
-        .ghost-btn:hover { color: var(--text); border-color: var(--surface-3); }
-        .ghost-btn i { color: var(--text-3); font-size: 12px; }
+        .cmd-menu a i,
+        .menu-nav a i {
+            width: 16px;
+            text-align: center;
+            color: var(--text-3);
+            font-size: 13px;
+            transition: color var(--t-fast);
+        }
+
+        .cmd-menu a:hover,
+        .menu-nav a:hover {
+            background: var(--surface-2);
+            color: var(--violet);
+        }
+
+        .cmd-menu a:hover i,
+        .menu-nav a:hover i {
+            color: var(--violet);
+        }
+
+        /* ===== EN-TÊTE + PÉRIODE ===== */
+        .page-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 28px 0 20px;
+        }
+
+        .page-head h1,
+        .page-head h2 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .page-head .meta {
+            font-size: 13px;
+            color: var(--text-3);
+            margin-top: 4px;
+        }
+
+        .period-switch {
+            display: inline-flex;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .period-switch a {
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 44px;
+            padding: 6px 12px;
+            text-align: center;
+            color: var(--text-3);
+            border-radius: 6px;
+            transition: color var(--t-fast), background var(--t-fast);
+        }
+
+        .period-switch a:hover {
+            color: var(--text);
+        }
+
+        .period-switch a.active {
+            background: var(--surface-3);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ===== SECTIONS / ONGLETS ===== */
+        .section {
+            margin-bottom: 36px;
+            scroll-margin-top: 76px;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn var(--t-med);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .section-head h2 {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .section-head .hint {
+            font-size: 12.5px;
+            color: var(--text-3);
+        }
+
+        /* ===== KPI ===== */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 1020px) {
+            .kpi-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .kpi-strip {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .kpi {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 18px 14px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color var(--t-fast);
+        }
+
+        .kpi:hover {
+            border-color: var(--surface-3);
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-label {
+            font-size: 13px;
+            color: var(--text-2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kpi-label i {
+            font-size: 12px;
+            color: var(--text-3);
+        }
+
+        .delta {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .delta.up {
+            color: var(--green);
+            background: var(--green-soft);
+        }
+
+        .delta.down {
+            color: var(--red);
+            background: var(--red-soft);
+        }
+
+        .delta.flat {
+            color: var(--text-3);
+            background: var(--surface-2);
+        }
+
+        .kpi-value {
+            font-size: clamp(24px, 3.2vw, 30px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-top: 2px;
+        }
+
+        .kpi .spark {
+            height: 42px;
+            margin-top: 12px;
+        }
+
+        /* ===== CARTES ===== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .card-title i {
+            color: var(--text-3);
+            font-size: 13px;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .duo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 1020px) {
+            .duo {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== WALLET ===== */
+        .wallet-hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px;
+            background: linear-gradient(180deg, var(--surface-2), var(--surface));
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .wallet-hero .label {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-bottom: 6px;
+        }
+
+        .wallet-hero .total {
+            font-size: clamp(28px, 4vw, 36px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .wallet-hero .invested {
+            font-size: 12px;
+            color: var(--text-3);
+            margin-top: 6px;
+        }
+
+        .wallet-hero .pnl-box {
+            text-align: right;
+        }
+
+        .wallet-hero .pnl {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .wallet-hero .pnl.positive {
+            color: var(--green);
+        }
+
+        .wallet-hero .pnl.negative {
+            color: var(--red);
+        }
+
+        .wallet-hero .pnl-pct {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .wallet-hero .pnl-pct.positive {
+            color: var(--green);
+            background: var(--green-soft);
+        }
+
+        .wallet-hero .pnl-pct.negative {
+            color: var(--red);
+            background: var(--red-soft);
+        }
+
+        .wallet-hero .pnl-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-3);
+        }
+
+        #crypto-prices {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .crypto-item {
+            display: grid;
+            grid-template-columns: 40px 1fr auto auto;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--border-soft);
+            transition: background var(--t-fast);
+        }
+
+        .crypto-item:last-child {
+            border-bottom: none;
+        }
+
+        .crypto-item:hover {
+            background: var(--surface-2);
+        }
+
+        .crypto-item img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+        }
+
+        .crypto-item .name {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .crypto-item .symbol {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .crypto-item .symbol a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .crypto-item .symbol a:hover {
+            text-decoration: underline;
+        }
+
+        .crypto-item .price {
+            font-size: 12.5px;
+            color: var(--text-3);
+        }
+
+        .crypto-item .holdings {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .crypto-item .holdings .amount {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-3);
+        }
+
+        .crypto-item .holdings .value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .crypto-item .change {
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 68px;
+            text-align: right;
+        }
+
+        .crypto-item .change.positive {
+            color: var(--green);
+        }
+
+        .crypto-item .change.negative {
+            color: var(--red);
+        }
+
+        @media (max-width: 460px) {
+            .crypto-item {
+                grid-template-columns: 34px 1fr auto;
+                gap: 10px;
+            }
+
+            .crypto-item .holdings {
+                display: none;
+            }
+
+            .crypto-item img {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        .ghost-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 36px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-2);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: color var(--t-fast), border-color var(--t-fast);
+        }
+
+        .ghost-btn:hover {
+            color: var(--text);
+            border-color: var(--surface-3);
+        }
+
+        .ghost-btn i {
+            color: var(--text-3);
+            font-size: 12px;
+        }
 
         /* ===== SOL — ACCUMULATION ===== */
-        .sol-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
-        @media (max-width: 1020px) { .sol-kpis { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 520px) { .sol-kpis { grid-template-columns: 1fr; gap: 10px; } }
-        .sol-kpis .kpi-value { color: var(--solana); }
-        #solChartBox { height: 340px; position: relative; }
+        .sol-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 1020px) {
+            .sol-kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .sol-kpis {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .sol-kpis .kpi-value {
+            color: var(--solana);
+        }
+
+        #solChartBox {
+            height: 340px;
+            position: relative;
+        }
 
         /* ===== ACTIVITÉ ===== */
-        .multiples { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-        @media (max-width: 1020px) { .multiples { grid-template-columns: 1fr; } }
-        .mini { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 12px; }
-        .mini-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-        .mini-head .t { font-size: 13px; color: var(--text-2); }
-        .mini-head .v { font-size: 16px; font-weight: 700; }
-        .mini .chart-sm { height: 150px; }
-        @media (max-width: 520px) { .mini .chart-sm { height: 120px; } }
+        .multiples {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 1020px) {
+            .multiples {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mini {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px 12px;
+        }
+
+        .mini-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .mini-head .t {
+            font-size: 13px;
+            color: var(--text-2);
+        }
+
+        .mini-head .v {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .mini .chart-sm {
+            height: 150px;
+        }
+
+        @media (max-width: 520px) {
+            .mini .chart-sm {
+                height: 120px;
+            }
+        }
 
         /* ===== GÉO ===== */
-        .geo-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 3px; gap: 2px; }
-        .geo-toggle button { font-size: 12px; font-weight: 500; padding: 5px 12px; background: transparent; color: var(--text-3); border: none; border-radius: 6px; cursor: pointer; transition: background var(--t-fast), color var(--t-fast); }
-        .geo-toggle button.active { background: var(--surface-3); color: var(--text); font-weight: 600; }
-        .geo-view { height: 340px; position: relative; }
-        .geo-view canvas, .geo-view .map-holder { height: 100%; }
-        .map-holder { display: none; }
-        .map-holder.visible { display: block; }
-        .map-loading { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 13px; color: var(--text-3); }
+        .geo-toggle {
+            display: inline-flex;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .geo-toggle button {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 12px;
+            background: transparent;
+            color: var(--text-3);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background var(--t-fast), color var(--t-fast);
+        }
+
+        .geo-toggle button.active {
+            background: var(--surface-3);
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .geo-view {
+            height: 340px;
+            position: relative;
+        }
+
+        .geo-view canvas,
+        .geo-view .map-holder {
+            height: 100%;
+        }
+
+        .map-holder {
+            display: none;
+        }
+
+        .map-holder.visible {
+            display: block;
+        }
+
+        .map-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 13px;
+            color: var(--text-3);
+        }
 
         /* ===== REGISTRE UTILISATEURS ===== */
-        .plan-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-        .plan-chip { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); background: var(--surface-2); }
-        .plan-chip b { font-weight: 700; color: var(--text); }
-        .search-box { position: relative; }
-        .search-box input { font-family: var(--font); font-size: 13.5px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px 8px 34px; min-height: 38px; width: min(260px, 56vw); transition: border-color var(--t-fast); }
-        .search-box input::placeholder { color: var(--text-3); }
-        .search-box input:focus { outline: none; border-color: var(--green); }
-        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 12px; }
-        .table-responsive { overflow-x: auto; }
-        .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        .data-table th { text-align: left; padding: 11px 18px; color: var(--text-3); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; background: var(--surface); user-select: none; }
-        .data-table th.sortable { cursor: pointer; transition: color var(--t-fast); }
-        .data-table th.sortable:hover { color: var(--text); }
-        .data-table th.sortable::after { content: '↕'; margin-left: 5px; opacity: 0.4; font-size: 11px; }
-        .data-table th.sortable.sorted-asc::after { content: '↑'; opacity: 1; color: var(--green); }
-        .data-table th.sortable.sorted-desc::after { content: '↓'; opacity: 1; color: var(--green); }
-        .data-table td { padding: 12px 18px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .data-table tbody tr { transition: background var(--t-fast); }
-        .data-table tbody tr:hover { background: var(--surface-2); }
-        .data-table tbody tr:last-child td { border-bottom: none; }
-        .search-empty { display: none; }
-        .badge { display: inline-block; padding: 3px 9px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; border-radius: 999px; border: 1px solid; }
-        .badge-free { color: var(--text-2); border-color: var(--border); background: var(--surface-2); }
-        .badge-pro { color: var(--green); border-color: rgba(63, 185, 80, 0.4); background: var(--green-soft); }
-        .badge-business { color: var(--red); border-color: rgba(240, 99, 90, 0.4); background: var(--red-soft); }
-        .badge-premium { color: var(--violet); border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.1); }
-        .export-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; font-size: 13px; font-weight: 600; background: var(--green); color: var(--bg); border: none; border-radius: var(--radius-sm); cursor: pointer; transition: filter var(--t-fast); }
-        .export-btn:hover { filter: brightness(1.1); }
+        .plan-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .plan-chip {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            background: var(--surface-2);
+        }
+
+        .plan-chip b {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            font-family: var(--font);
+            font-size: 13.5px;
+            color: var(--text);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px 8px 34px;
+            min-height: 38px;
+            width: min(260px, 56vw);
+            transition: border-color var(--t-fast);
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-3);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-3);
+            font-size: 12px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 11px 18px;
+            color: var(--text-3);
+            font-weight: 600;
+            font-size: 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            background: var(--surface);
+            user-select: none;
+        }
+
+        .data-table th.sortable {
+            cursor: pointer;
+            transition: color var(--t-fast);
+        }
+
+        .data-table th.sortable:hover {
+            color: var(--text);
+        }
+
+        .data-table th.sortable::after {
+            content: '↕';
+            margin-left: 5px;
+            opacity: 0.4;
+            font-size: 11px;
+        }
+
+        .data-table th.sortable.sorted-asc::after {
+            content: '↑';
+            opacity: 1;
+            color: var(--green);
+        }
+
+        .data-table th.sortable.sorted-desc::after {
+            content: '↓';
+            opacity: 1;
+            color: var(--green);
+        }
+
+        .data-table td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-soft);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .data-table tbody tr {
+            transition: background var(--t-fast);
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--surface-2);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .search-empty {
+            display: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border-radius: 999px;
+            border: 1px solid;
+        }
+
+        .badge-free {
+            color: var(--text-2);
+            border-color: var(--border);
+            background: var(--surface-2);
+        }
+
+        .badge-pro {
+            color: var(--green);
+            border-color: rgba(63, 185, 80, 0.4);
+            background: var(--green-soft);
+        }
+
+        .badge-business {
+            color: var(--red);
+            border-color: rgba(240, 99, 90, 0.4);
+            background: var(--red-soft);
+        }
+
+        .badge-premium {
+            color: var(--violet);
+            border-color: rgba(167, 139, 250, 0.4);
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        .export-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 38px;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--green);
+            color: var(--bg);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: filter var(--t-fast);
+        }
+
+        .export-btn:hover {
+            filter: brightness(1.1);
+        }
 
         @media (max-width: 720px) {
-            .data-table thead { display: none; }
-            .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
-            .data-table tbody tr { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin: 10px 12px; padding: 4px 0; overflow: hidden; }
-            .data-table tbody tr:hover { background: var(--surface); }
-            .data-table td { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 14px; border-bottom: 1px solid var(--border-soft); white-space: normal; font-size: 13.5px; }
-            .data-table td:last-child { border-bottom: none; }
-            .data-table td::before { content: attr(data-label); color: var(--text-3); font-size: 12px; font-weight: 500; flex-shrink: 0; }
-            .data-table td[data-label="Email"] { font-weight: 600; word-break: break-all; }
-            .data-table td[data-label="Email"]::before { display: none; }
-            .data-table td[data-label="Email"] { justify-content: flex-start; }
-            .data-table tbody tr:last-child td { border-radius: 0; }
+            .data-table thead {
+                display: none;
+            }
+
+            .data-table,
+            .data-table tbody,
+            .data-table tr,
+            .data-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .data-table tbody tr {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                margin: 10px 12px;
+                padding: 4px 0;
+                overflow: hidden;
+            }
+
+            .data-table tbody tr:hover {
+                background: var(--surface);
+            }
+
+            .data-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
+                padding: 8px 14px;
+                border-bottom: 1px solid var(--border-soft);
+                white-space: normal;
+                font-size: 13.5px;
+            }
+
+            .data-table td:last-child {
+                border-bottom: none;
+            }
+
+            .data-table td::before {
+                content: attr(data-label);
+                color: var(--text-3);
+                font-size: 12px;
+                font-weight: 500;
+                flex-shrink: 0;
+            }
+
+            .data-table td[data-label="Email"] {
+                font-weight: 600;
+                word-break: break-all;
+            }
+
+            .data-table td[data-label="Email"]::before {
+                display: none;
+            }
+
+            .data-table td[data-label="Email"] {
+                justify-content: flex-start;
+            }
+
+            .data-table tbody tr:last-child td {
+                border-radius: 0;
+            }
         }
 
         /* ===== INFOS DU JOUR ===== */
-        .info-hero { padding: 6px 0 14px; }
-        .info-hero h2 { font-size: clamp(26px, 4vw, 32px); font-weight: 700; letter-spacing: -0.03em; }
-        .info-hero .meta { font-size: 13px; color: var(--text-3); margin-top: 4px; }
-        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
-        @media (max-width: 1020px) { .info-grid { grid-template-columns: 1fr; } }
-        .today-event { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); align-items: flex-start; }
-        .today-event .year { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 6px; padding: 2px 8px; white-space: nowrap; flex-shrink: 0; }
-        .today-event p { font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
-        .card-src { font-size: 11.5px; color: var(--text-3); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
-
-        .gcal-holder { padding: 10px 10px 0; height: 470px; }
-        .gcal-holder iframe { width: 100%; height: 100%; border: 0; border-radius: var(--radius-sm); background: rgba(167, 139, 250, 0.1); }
-        iframe { background-color: rgba(167, 139, 250, 0.1); }
-
-        .tv-holder { height: 460px; }
-        .tv-holder .tradingview-widget-container, .tv-holder .tradingview-widget-container__widget { height: 100%; width: 100%; }
-        .tv-holder iframe { border-radius: var(--radius-sm); }
-
-        .weather-section .weather-day { padding: 20px 12px 16px; }
-        .weather-section .weather-day .d-icon { font-size: 26px; }
-        @media (max-width: 480px) { .weather-section .weather-day { padding: 14px 16px; } }
-
-        .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .weather-day { padding: 14px 8px 12px; text-align: center; border-right: 1px solid var(--border-soft); position: relative; }
-        .weather-day:last-child { border-right: none; }
-        .weather-day.today::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 2px; border-radius: 1px; background: var(--violet); }
-        .weather-day .d-label { font-size: 11px; font-weight: 600; color: var(--text-2); margin-bottom: 8px; }
-        .weather-day .d-icon { font-size: 20px; color: var(--text); margin-bottom: 4px; }
-        .weather-day .d-desc { font-size: 11px; color: var(--text-3); margin-bottom: 8px; line-height: 1.3; min-height: 2.6em; display: grid; place-items: center; }
-        .weather-day .d-temps { font-size: 14px; font-weight: 700; }
-        .weather-day .d-temps .min { color: var(--text-3); font-weight: 500; }
-        .weather-day .d-rain { font-size: 11px; color: var(--blue); margin-top: 4px; }
-        .weather-day .d-wind { font-size: 11px; color: var(--text-3); margin-top: 2px; }
-        @media (max-width: 480px) {
-            .weather-grid { grid-template-columns: 1fr; }
-            .weather-day { border-right: none; border-bottom: 1px solid var(--border-soft); display: grid; grid-template-columns: 64px 1fr auto; align-items: center; text-align: left; gap: 4px 12px; }
-            .weather-day .d-label { grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
-            .weather-day .d-icon { grid-column: 1; grid-row: 2 / span 2; font-size: 22px; margin: 0; }
-            .weather-day .d-desc { grid-column: 2; grid-row: 2; min-height: 0; text-align: left; justify-items: start; display: block; }
-            .weather-day .d-temps { grid-column: 3; grid-row: 2; }
-            .weather-day .d-rain { grid-column: 2; grid-row: 3; margin: 0; }
-            .weather-day .d-wind { grid-column: 3; grid-row: 3; margin: 0; text-align: right; }
+        .info-hero {
+            padding: 6px 0 14px;
         }
 
-        .empty-state { text-align: center; padding: 40px 16px; color: var(--text-3); font-size: 13.5px; }
+        .info-hero h2 {
+            font-size: clamp(26px, 4vw, 32px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
 
-        .custom-swal-popup { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important; font-family: var(--font) !important; }
-        .custom-swal-popup h2 { font-family: var(--mono) !important; color: var(--green) !important; letter-spacing: 0.1em; }
-        .custom-swal-close-button { color: var(--text-3) !important; }
-        .custom-swal-content ul { list-style: none; padding: 0; text-align: left; }
-        .custom-swal-content li { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-        .custom-swal-content li:last-child { border-bottom: none; }
-        .custom-swal-content a { color: var(--green); font-weight: 600; }
+        .info-hero .meta {
+            font-size: 13px;
+            color: var(--text-3);
+            margin-top: 4px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 1020px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .today-event {
+            display: flex;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border-soft);
+            align-items: flex-start;
+        }
+
+        .today-event .year {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green);
+            background: var(--green-soft);
+            border-radius: 6px;
+            padding: 2px 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .today-event p {
+            font-size: 13.5px;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .card-src {
+            font-size: 11.5px;
+            color: var(--text-3);
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .gcal-holder {
+            padding: 10px 10px 0;
+            height: 470px;
+        }
+
+        .gcal-holder iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: var(--radius-sm);
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        iframe {
+            background-color: rgba(167, 139, 250, 0.1);
+        }
+
+        .tv-holder {
+            height: 460px;
+        }
+
+        .tv-holder .tradingview-widget-container,
+        .tv-holder .tradingview-widget-container__widget {
+            height: 100%;
+            width: 100%;
+        }
+
+        .tv-holder iframe {
+            border-radius: var(--radius-sm);
+        }
+
+        .weather-section .weather-day {
+            padding: 20px 12px 16px;
+        }
+
+        .weather-section .weather-day .d-icon {
+            font-size: 26px;
+        }
+
+        @media (max-width: 480px) {
+            .weather-section .weather-day {
+                padding: 14px 16px;
+            }
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .weather-day {
+            padding: 14px 8px 12px;
+            text-align: center;
+            border-right: 1px solid var(--border-soft);
+            position: relative;
+        }
+
+        .weather-day:last-child {
+            border-right: none;
+        }
+
+        .weather-day.today::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 2px;
+            border-radius: 1px;
+            background: var(--violet);
+        }
+
+        .weather-day .d-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-2);
+            margin-bottom: 8px;
+        }
+
+        .weather-day .d-icon {
+            font-size: 20px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .weather-day .d-desc {
+            font-size: 11px;
+            color: var(--text-3);
+            margin-bottom: 8px;
+            line-height: 1.3;
+            min-height: 2.6em;
+            display: grid;
+            place-items: center;
+        }
+
+        .weather-day .d-temps {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .weather-day .d-temps .min {
+            color: var(--text-3);
+            font-weight: 500;
+        }
+
+        .weather-day .d-rain {
+            font-size: 11px;
+            color: var(--blue);
+            margin-top: 4px;
+        }
+
+        .weather-day .d-wind {
+            font-size: 11px;
+            color: var(--text-3);
+            margin-top: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .weather-day {
+                border-right: none;
+                border-bottom: 1px solid var(--border-soft);
+                display: grid;
+                grid-template-columns: 64px 1fr auto;
+                align-items: center;
+                text-align: left;
+                gap: 4px 12px;
+            }
+
+            .weather-day .d-label {
+                grid-column: 1;
+                grid-row: 1;
+                margin: 0;
+                align-self: center;
+            }
+
+            .weather-day .d-icon {
+                grid-column: 1;
+                grid-row: 2 / span 2;
+                font-size: 22px;
+                margin: 0;
+            }
+
+            .weather-day .d-desc {
+                grid-column: 2;
+                grid-row: 2;
+                min-height: 0;
+                text-align: left;
+                justify-items: start;
+                display: block;
+            }
+
+            .weather-day .d-temps {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            .weather-day .d-rain {
+                grid-column: 2;
+                grid-row: 3;
+                margin: 0;
+            }
+
+            .weather-day .d-wind {
+                grid-column: 3;
+                grid-row: 3;
+                margin: 0;
+                text-align: right;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--text-3);
+            font-size: 13.5px;
+        }
+
+        .custom-swal-popup {
+            background: var(--surface) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius) !important;
+            font-family: var(--font) !important;
+        }
+
+        .custom-swal-popup h2 {
+            font-family: var(--mono) !important;
+            color: var(--green) !important;
+            letter-spacing: 0.1em;
+        }
+
+        .custom-swal-close-button {
+            color: var(--text-3) !important;
+        }
+
+        .custom-swal-content ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .custom-swal-content li {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .custom-swal-content li:last-child {
+            border-bottom: none;
+        }
+
+        .custom-swal-content a {
+            color: var(--green);
+            font-weight: 600;
+        }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
@@ -1058,7 +2218,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                 <div class="nav-group">Analytics</div>
                 <a href="./dashboard.php" target="_blank"><i class="fa-solid fa-tags"></i> LibreAnalytics/public</a>
 
-                <a href="#dashboard" data-tab="dashboard" class="active"><i class="fas fa-gauge-high"></i> LibreAnalytics.com</a>
+                <a href="#dashboard" data-tab="dashboard" class="active"><i class="fas fa-gauge-high"></i>
+                    LibreAnalytics.com</a>
                 <a href="#berru" data-tab="berru"><i class="fas fa-house"></i> gael-berru.com</a>
 
                 <div class="nav-group">More +</div>
@@ -1069,21 +2230,26 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                 <a href="#wallet" data-tab="wallet"><i class="fas fa-wallet"></i> Wallet all in one</a>
                 <a href="#sol" data-tab="sol"><i class="fas fa-chart-line"></i> Accumulation SOL</a>
                 <a href="../../../tool/index.html" target="_blank"><i class="fa-regular fa-bell"></i> Perps tendance</a>
-                <a href="../../../tool/csv-perps.html" target="_blank"><i class="fa-solid fa-file-csv"></i> Perps csv</a>
+                <a href="../../../tool/csv-perps.html" target="_blank"><i class="fa-solid fa-file-csv"></i> Perps
+                    csv</a>
 
                 <div class="nav-group">Quotidien</div>
                 <a href="#infos" data-tab="infos"><i class="fas fa-bolt"></i> News + calendar</a>
                 <a href="#meteo" data-tab="meteo"><i class="fas fa-cloud-sun"></i> Météo</a>
-                
+
                 <div class="nav-group">Gestion</div>
                 <a href="#users" data-tab="users"><i class="fas fa-users"></i> Users</a>
-                <a href="../../../shop/admin.php?t=heincestquoica" target="_blank"><i class="fa-solid fa-store"></i> Shop</a>
-                <a href="https://mail.hostinger.com/v2/mailboxes/INBOX" target="_blank"><i class="fa-regular fa-envelope"></i> Mail</a>
+                <a href="../../../shop/admin.php?t=heincestquoica" target="_blank"><i class="fa-solid fa-store"></i>
+                    Shop</a>
+                <a href="https://mail.hostinger.com/v2/mailboxes/INBOX" target="_blank"><i
+                        class="fa-regular fa-envelope"></i> Mail</a>
                 <a href="https://hpanel.hostinger.com/" target="_blank"><i class="fa-solid fa-server"></i> Host</a>
-                <a href="https://dashboard.stripe.com/login" target="_blank"><i class="fa-brands fa-stripe"></i> Stripe</a>
+                <a href="https://dashboard.stripe.com/login" target="_blank"><i class="fa-brands fa-stripe"></i>
+                    Stripe</a>
             </nav>
             <div class="sidebar-foot">
-                <a href="https://gael-berru.com" style="tex-decoration: none; color: var(--text-3);" target="_blank">berru-g</a> · v3 · <?= date('Y') ?>
+                <a href="https://gael-berru.com" style="tex-decoration: none; color: var(--text-3);"
+                    target="_blank">berru-g</a> · v3 · <?= date('Y') ?>
             </div>
         </aside>
 
@@ -1111,13 +2277,19 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             </button>
                             <div class="pop cmd-menu" id="cmd-menu" role="menu">
                                 <a href="cli.php" role="menuitem"><i class="fa-solid fa-terminal"></i> Terminal</a>
-                                <a href="../campain/rapport_marches.php" role="menuitem"><i class="fa-brands fa-bitcoin"></i> Rapport marches</a>
-                                <a href="../campain/rapport.php" role="menuitem"><i class="fas fa-file-lines"></i> Rapport id_5</a>
-                                
-                                <a href="../../../shop/admin.php?t=heincestquoica" role="menuitem"><i class="fas fa-user-lock"></i> Admin_Shop</a>
-                                <a href="https://calendar.google.com/calendar/u/0/r" role="menuitem"><i class="fa-regular fa-calendar-days"></i> Calendar</a>
-                                <a href="../campain/prospect.php" role="menuitem"><i class="fa-regular fa-file-code"></i> Script prospection</a>
-                                <a href="?export_emails=1" role="menuitem"><i class="fas fa-download"></i> Export emails CSV</a>
+                                <a href="../campain/rapport_marches.php" role="menuitem"><i
+                                        class="fa-brands fa-bitcoin"></i> Rapport marches</a>
+                                <a href="../campain/rapport.php" role="menuitem"><i class="fas fa-file-lines"></i>
+                                    Rapport id_5</a>
+
+                                <a href="../../../shop/admin.php?t=heincestquoica" role="menuitem"><i
+                                        class="fas fa-user-lock"></i> Admin_Shop</a>
+                                <a href="https://calendar.google.com/calendar/u/0/r" role="menuitem"><i
+                                        class="fa-regular fa-calendar-days"></i> Calendar</a>
+                                <a href="../campain/prospect.php" role="menuitem"><i
+                                        class="fa-regular fa-file-code"></i> Script prospection</a>
+                                <a href="?export_emails=1" role="menuitem"><i class="fas fa-download"></i> Export emails
+                                    CSV</a>
                             </div>
                         </div>
                     </div>
@@ -1155,9 +2327,16 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                         <div class="kpi-strip">
                             <?php foreach ($kpis as $kpi):
                                 $delta = deltaPct($kpi['cur'], $kpi['prev']);
-                                if ($delta === null) { $deltaClass = 'flat'; $deltaTxt = 'n/a'; }
-                                elseif ($delta >= 0) { $deltaClass = 'up'; $deltaTxt = '+' . $delta . '%'; }
-                                else { $deltaClass = 'down'; $deltaTxt = $delta . '%'; }
+                                if ($delta === null) {
+                                    $deltaClass = 'flat';
+                                    $deltaTxt = 'n/a';
+                                } elseif ($delta >= 0) {
+                                    $deltaClass = 'up';
+                                    $deltaTxt = '+' . $delta . '%';
+                                } else {
+                                    $deltaClass = 'down';
+                                    $deltaTxt = $delta . '%';
+                                }
                                 $global = $kpi['key'] === 'sites' ? $totalSites . ' au total' : ($kpi['key'] === 'users' ? $totalUsers . ' au total' : null);
                                 ?>
                                 <article class="kpi">
@@ -1189,29 +2368,38 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                         <?php if ($berruStats !== null): ?>
                             <div class="kpi-strip">
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-eye"></i> Visites</span></div>
-                                    <div class="kpi-value num"><?= number_format($berruStats['total_visits'], 0, ',', ' ') ?></div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-eye"></i> Visites</span>
+                                    </div>
+                                    <div class="kpi-value num">
+                                        <?= number_format($berruStats['total_visits'], 0, ',', ' ') ?></div>
                                     <div class="kpi-sub">depuis le 1ᵉʳ janvier</div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-fingerprint"></i> Visiteurs uniques</span></div>
-                                    <div class="kpi-value num"><?= number_format($berruStats['total_uniques'], 0, ',', ' ') ?></div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-fingerprint"></i>
+                                            Visiteurs uniques</span></div>
+                                    <div class="kpi-value num">
+                                        <?= number_format($berruStats['total_uniques'], 0, ',', ' ') ?></div>
                                     <div class="kpi-sub">somme des uniques quotidiens</div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-calendar-day"></i> Moyenne / jour</span></div>
-                                    <div class="kpi-value num"><?= str_replace('.', ',', (string) $berruStats['avg_per_day']) ?></div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-calendar-day"></i> Moyenne
+                                            / jour</span></div>
+                                    <div class="kpi-value num">
+                                        <?= str_replace('.', ',', (string) $berruStats['avg_per_day']) ?></div>
                                     <div class="kpi-sub">sur <?= $berruStats['days'] ?> jours</div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-fire"></i> Meilleure journée</span></div>
-                                    <div class="kpi-value num"><?= number_format($berruStats['best_day'], 0, ',', ' ') ?></div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-fire"></i> Meilleure
+                                            journée</span></div>
+                                    <div class="kpi-value num"><?= number_format($berruStats['best_day'], 0, ',', ' ') ?>
+                                    </div>
                                     <div class="kpi-sub">visites en 24 h</div>
                                 </article>
                             </div>
                             <div class="card" style="margin-top: 14px;">
                                 <div class="card-head">
-                                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Visites quotidiennes — berru.com</h3>
+                                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Visites quotidiennes —
+                                        berru.com</h3>
                                 </div>
                                 <div class="card-body" style="height: 280px;">
                                     <canvas id="berruChart"></canvas>
@@ -1243,9 +2431,9 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                 <div class="wallet-hero" id="portfolio-total"></div>
                                 <div id="crypto-prices"></div>
                             </div>
-                            </div>
-                            
-                            <div class="card">
+                        </div>
+
+                        <!-- <div class="card">
                                 <div class="card-body tv-holder">
                                     <div class="tradingview-widget-container">
                                         <div class="tradingview-widget-container__widget"></div>
@@ -1272,22 +2460,23 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                             </script>
                                     </div>
                                 </div>
-                            </div>
-                        
-                        <br>
-                        <iframe
-                            src="https://pumpglass.com/fr/heatmap/SOLUSDT"
+                            </div>-->
+
+                        <iframe src="https://www.tradingview.com/chart/vw0iW6RB/?symbol=CRYPTO%3ASOLUSD"
                             title="compare trade with ..."
-                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;"
-                            loading="lazy"
+                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;" loading="lazy"
                             allowfullscreen>
                         </iframe>
-                        <p><a href="https://www.phoenix.trade/?ghost=4Yi7CxFrdsthpzWyLUoK4vLjsZyHm7QzEuHRi84x3HqT" class="ghost-btn">Phoenix.trade</a></p>
-                        <iframe
-                            src="https://gael-berru.com/tool/day-trading.html"
-                            title="compare trade with ..."
-                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;"
-                            loading="lazy"
+
+                        <br>
+                        <iframe src="https://pumpglass.com/fr/heatmap/SOLUSDT" title="compare trade with ..."
+                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;" loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                        <p><a href="https://www.phoenix.trade/?ghost=4Yi7CxFrdsthpzWyLUoK4vLjsZyHm7QzEuHRi84x3HqT"
+                                class="ghost-btn">Phoenix.trade</a></p>
+                        <iframe src="https://gael-berru.com/tool/day-trading.html" title="compare trade with ..."
+                            style="display: flex; margin: 20px auto; width: 100%; height: 800px;" loading="lazy"
                             allowfullscreen>
                         </iframe>
 
@@ -1298,35 +2487,49 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                 <div class="tab-panel" id="tab-sol">
                     <section class="section" id="sol">
                         <div class="section-head">
-                            <h2>Accumulation SOL — <?= htmlspecialchars(substr($solWallet, 0, 6)) ?>…<?= htmlspecialchars(substr($solWallet, -4)) ?></h2>
+                            <h2>Accumulation SOL —
+                                <?= htmlspecialchars(substr($solWallet, 0, 6)) ?>…<?= htmlspecialchars(substr($solWallet, -4)) ?>
+                            </h2>
                             <span class="hint">
                                 RPC solana-rpc.publicnode.com · cache 6 h
-                                <?php if ($solSeries): ?> · maj <?= htmlspecialchars($solSeries['updated_at']) ?><?php endif; ?>
-                                · <a href="?refresh_sol=1<?= $period !== 30 ? '&period=' . $period : '' ?>" style="color: var(--violet);">↻ recalculer</a>
+                                <?php if ($solSeries): ?> · maj
+                                    <?= htmlspecialchars($solSeries['updated_at']) ?><?php endif; ?>
+                                · <a href="?refresh_sol=1<?= $period !== 30 ? '&period=' . $period : '' ?>"
+                                    style="color: var(--violet);">↻ recalculer</a>
                             </span>
                         </div>
 
                         <?php if ($solSeries !== null): ?>
                             <div class="sol-kpis">
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-coins"></i> Solde actuel</span></div>
-                                    <div class="kpi-value num"><?= number_format($solSeries['current'], 4, ',', ' ') ?> SOL</div>
-                                    <div class="kpi-sub">après <?= (int) $solSeries['tx_count'] ?> transactions rejouées</div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-coins"></i> Solde
+                                            actuel</span></div>
+                                    <div class="kpi-value num"><?= number_format($solSeries['current'], 4, ',', ' ') ?> SOL
+                                    </div>
+                                    <div class="kpi-sub">après <?= (int) $solSeries['tx_count'] ?> transactions rejouées
+                                    </div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-arrow-trend-up"></i> Solde max</span></div>
-                                    <div class="kpi-value num"><?= number_format($solSeries['max'], 4, ',', ' ') ?> SOL</div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-arrow-trend-up"></i> Solde
+                                            max</span></div>
+                                    <div class="kpi-value num"><?= number_format($solSeries['max'], 4, ',', ' ') ?> SOL
+                                    </div>
                                     <div class="kpi-sub">pic historique analysé</div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-arrow-trend-down"></i> Solde min</span></div>
-                                    <div class="kpi-value num"><?= number_format($solSeries['min'], 4, ',', ' ') ?> SOL</div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-arrow-trend-down"></i>
+                                            Solde min</span></div>
+                                    <div class="kpi-value num"><?= number_format($solSeries['min'], 4, ',', ' ') ?> SOL
+                                    </div>
                                     <div class="kpi-sub">plus bas historique analysé</div>
                                 </article>
                                 <article class="kpi">
-                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-link"></i> Explorer</span></div>
+                                    <div class="kpi-top"><span class="kpi-label"><i class="fas fa-link"></i> Explorer</span>
+                                    </div>
                                     <div class="kpi-sub" style="margin-top: 8px;">
-                                        <a class="ghost-btn" href="https://solscan.io/account/<?= htmlspecialchars($solWallet) ?>" target="_blank" rel="noopener">
+                                        <a class="ghost-btn"
+                                            href="https://solscan.io/account/<?= htmlspecialchars($solWallet) ?>"
+                                            target="_blank" rel="noopener">
                                             <i class="fas fa-arrow-up-right-from-square"></i> Solscan
                                         </a>
                                     </div>
@@ -1334,7 +2537,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             </div>
                             <div class="card">
                                 <div class="card-head">
-                                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Solde SOL après chaque transaction</h3>
+                                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Solde SOL après chaque
+                                        transaction</h3>
                                     <div class="geo-toggle" role="tablist" aria-label="Période d'accumulation SOL">
                                         <button id="sol-p7" data-days="7">7j</button>
                                         <button id="sol-p30" data-days="30">30j</button>
@@ -1345,7 +2549,9 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                 <div class="card-body" id="solChartBox">
                                     <canvas id="solChart"></canvas>
                                 </div>
-                                <div class="card-src">Reconstruction on-chain : chaque transaction du wallet est rejouée via le RPC Solana pour recalculer le solde. Les transactions élaguées par le nœud public sont ignorées.</div>
+                                <div class="card-src">Reconstruction on-chain : chaque transaction du wallet est rejouée via
+                                    le RPC Solana pour recalculer le solde. Les transactions élaguées par le nœud public
+                                    sont ignorées.</div>
                             </div>
                         <?php else: ?>
                             <div class="card">
@@ -1368,36 +2574,45 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                         <div class="info-grid">
                             <div class="card">
                                 <div class="card-head">
-                                    <h3 class="card-title"><i class="fas fa-cubes"></i> Solana &amp; Sui — sentiment &amp; signaux du jour</h3>
+                                    <h3 class="card-title"><i class="fas fa-cubes"></i> Solana &amp; Sui — sentiment
+                                        &amp; signaux du jour</h3>
                                 </div>
                                 <div class="card-body">
-                                    <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-news-feed.js"></script>
+                                    <script type="module"
+                                        src="https://widgets.tradingview-widget.com/w/en/tv-news-feed.js"></script>
                                     <tv-news-feed symbol="COINBASE:SUIUSD" news-type="all"></tv-news-feed>
                                 </div>
                             </div>
 
                             <div class="card">
                                 <div class="card-head">
-                                    <h3 class="card-title"><i class="fas fa-calendar-days"></i> Mon planning — Google Calendar</h3>
-                                    <a class="ghost-btn" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener">
+                                    <h3 class="card-title"><i class="fas fa-calendar-days"></i> Mon planning — Google
+                                        Calendar</h3>
+                                    <a class="ghost-btn" href="https://calendar.google.com/calendar/u/0/r"
+                                        target="_blank" rel="noopener">
                                         <i class="fas fa-arrow-up-right-from-square"></i> Ouvrir
                                     </a>
                                 </div>
                                 <div class="card-body gcal-holder">
-                                    <iframe src="<?= htmlspecialchars($gcalEmbedUrl) ?>" title="Planning Google Calendar" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                                    <iframe src="<?= htmlspecialchars($gcalEmbedUrl) ?>"
+                                        title="Planning Google Calendar" loading="lazy"
+                                        referrerpolicy="no-referrer"></iframe>
                                 </div>
-                                <div class="card-src">Google bloque « /calendar/u/0/r » en iframe : colle ton URL « Intégrer le calendrier » dans $gcalEmbedUrl pour afficher ton planning ici</div>
+                                <div class="card-src">Google bloque « /calendar/u/0/r » en iframe : colle ton URL «
+                                    Intégrer le calendrier » dans $gcalEmbedUrl pour afficher ton planning ici</div>
                             </div>
 
                             <?php if (!empty($onThisDay)): ?>
                                 <div class="card">
                                     <div class="card-head">
-                                        <h3 class="card-title"><i class="fas fa-landmark"></i> Un jour comme aujourd'hui</h3>
+                                        <h3 class="card-title"><i class="fas fa-landmark"></i> Un jour comme aujourd'hui
+                                        </h3>
                                     </div>
                                     <div class="card-body">
                                         <?php foreach ($onThisDay as $ev): ?>
                                             <div class="today-event">
-                                                <span class="year num"><?= htmlspecialchars((string) ($ev['year'] ?? '')) ?></span>
+                                                <span
+                                                    class="year num"><?= htmlspecialchars((string) ($ev['year'] ?? '')) ?></span>
                                                 <p><?= htmlspecialchars(strip_tags((string) ($ev['text'] ?? ''))) ?></p>
                                             </div>
                                         <?php endforeach; ?>
@@ -1407,7 +2622,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             <?php else: ?>
                                 <div class="card">
                                     <div class="card-head">
-                                        <h3 class="card-title"><i class="fas fa-landmark"></i> Un jour comme aujourd'hui</h3>
+                                        <h3 class="card-title"><i class="fas fa-landmark"></i> Un jour comme aujourd'hui
+                                        </h3>
                                     </div>
                                     <div class="empty-state">Événements indisponibles pour le moment</div>
                                 </div>
@@ -1431,7 +2647,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                             <div class="d-label"><?= htmlspecialchars($day['day_label']) ?></div>
                                             <div class="d-icon"><i class="fas <?= htmlspecialchars($day['icon']) ?>"></i></div>
                                             <div class="d-desc"><?= htmlspecialchars($day['label']) ?></div>
-                                            <div class="d-temps num"><?= $day['t_max'] ?>° <span class="min">/ <?= $day['t_min'] ?>°</span></div>
+                                            <div class="d-temps num"><?= $day['t_max'] ?>° <span class="min">/
+                                                    <?= $day['t_min'] ?>°</span></div>
                                             <div class="d-rain"><i class="fas fa-umbrella"></i> <?= $day['rain_prob'] ?>%</div>
                                             <div class="d-wind"><i class="fas fa-wind"></i> <?= $day['wind_max'] ?> km/h</div>
                                         </div>
@@ -1457,28 +2674,32 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             <div class="mini">
                                 <div class="mini-head">
                                     <span class="t">Utilisateurs / jour</span>
-                                    <span class="v num" style="color: var(--violet)" id="sum-users"><?= number_format(array_sum($chartPayload['series']['users'])) ?></span>
+                                    <span class="v num" style="color: var(--violet)"
+                                        id="sum-users"><?= number_format(array_sum($chartPayload['series']['users'])) ?></span>
                                 </div>
                                 <div class="chart-sm"><canvas id="mini-users"></canvas></div>
                             </div>
                             <div class="mini">
                                 <div class="mini-head">
                                     <span class="t">Sites / jour</span>
-                                    <span class="v num" style="color: var(--blue)" id="sum-sites"><?= number_format(array_sum($chartPayload['series']['sites'])) ?></span>
+                                    <span class="v num" style="color: var(--blue)"
+                                        id="sum-sites"><?= number_format(array_sum($chartPayload['series']['sites'])) ?></span>
                                 </div>
                                 <div class="chart-sm"><canvas id="mini-sites"></canvas></div>
                             </div>
                             <div class="mini">
                                 <div class="mini-head">
                                     <span class="t">Visites / jour</span>
-                                    <span class="v num" style="color: var(--green)" id="sum-visits"><?= number_format(array_sum($chartPayload['series']['visits'])) ?></span>
+                                    <span class="v num" style="color: var(--green)"
+                                        id="sum-visits"><?= number_format(array_sum($chartPayload['series']['visits'])) ?></span>
                                 </div>
                                 <div class="chart-sm"><canvas id="mini-visits"></canvas></div>
                             </div>
                             <div class="mini">
                                 <div class="mini-head">
                                     <span class="t">Visiteurs uniques / jour</span>
-                                    <span class="v num" style="color: var(--amber)" id="sum-uniques"><?= number_format(array_sum($chartPayload['series']['uniques'])) ?></span>
+                                    <span class="v num" style="color: var(--amber)"
+                                        id="sum-uniques"><?= number_format(array_sum($chartPayload['series']['uniques'])) ?></span>
                                 </div>
                                 <div class="chart-sm"><canvas id="mini-uniques"></canvas></div>
                             </div>
@@ -1528,12 +2749,16 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                             <?php if (!empty($plansStats)): ?>
                                 <div class="plan-chips" aria-label="Répartition par plan">
                                     <?php foreach ($planOrder as $planKey => $planLabel):
-                                        if (!isset($plansStats[$planKey])) continue; ?>
-                                        <span class="plan-chip"><?= $planLabel ?> <b class="num"><?= (int) $plansStats[$planKey] ?></b></span>
+                                        if (!isset($plansStats[$planKey]))
+                                            continue; ?>
+                                        <span class="plan-chip"><?= $planLabel ?> <b
+                                                class="num"><?= (int) $plansStats[$planKey] ?></b></span>
                                     <?php endforeach; ?>
                                     <?php foreach ($plansStats as $planKey => $count):
-                                        if (isset($planOrder[$planKey])) continue; ?>
-                                        <span class="plan-chip"><?= htmlspecialchars(ucfirst($planKey)) ?> <b class="num"><?= (int) $count ?></b></span>
+                                        if (isset($planOrder[$planKey]))
+                                            continue; ?>
+                                        <span class="plan-chip"><?= htmlspecialchars(ucfirst($planKey)) ?> <b
+                                                class="num"><?= (int) $count ?></b></span>
                                     <?php endforeach; ?>
                                 </div>
                             <?php endif; ?>
@@ -1545,7 +2770,8 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                 <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                                     <div class="search-box">
                                         <i class="fas fa-search"></i>
-                                        <input type="search" id="user-search" placeholder="Rechercher un email…" aria-label="Rechercher un email">
+                                        <input type="search" id="user-search" placeholder="Rechercher un email…"
+                                            aria-label="Rechercher un email">
                                     </div>
                                     <a href="?export_emails=1" class="export-btn">
                                         <i class="fas fa-download"></i> Export CSV
@@ -1573,15 +2799,24 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
                                                 ?>
                                                 <tr data-email="<?= htmlspecialchars(strtolower($user['email'])) ?>">
                                                     <td data-label="Email"><?= htmlspecialchars($user['email']) ?></td>
-                                                    <td data-label="Plan"><span class="badge badge-<?= htmlspecialchars($planClass) ?>"><?= strtoupper($user['plan'] ?? 'free') ?></span></td>
-                                                    <td data-label="Sites" data-value="<?= (int) ($user['site_count'] ?? 0) ?>"><?= (int) ($user['site_count'] ?? 0) ?></td>
-                                                    <td data-label="Visites" data-value="<?= (int) ($user['total_visits'] ?? 0) ?>"><?= number_format($user['total_visits'] ?? 0) ?></td>
-                                                    <td data-label="Inscription" data-value="<?= $createdTs ?>"><?= $createdTs ? date('d/m/Y', $createdTs) : '-' ?></td>
-                                                    <td data-label="Dernière connexion" data-value="<?= $loginTs ?>"><?= $loginTs ? date('d/m/Y H:i', $loginTs) : '<span style="color:var(--text-3);">Jamais</span>' ?></td>
+                                                    <td data-label="Plan"><span
+                                                            class="badge badge-<?= htmlspecialchars($planClass) ?>"><?= strtoupper($user['plan'] ?? 'free') ?></span>
+                                                    </td>
+                                                    <td data-label="Sites" data-value="<?= (int) ($user['site_count'] ?? 0) ?>">
+                                                        <?= (int) ($user['site_count'] ?? 0) ?></td>
+                                                    <td data-label="Visites"
+                                                        data-value="<?= (int) ($user['total_visits'] ?? 0) ?>">
+                                                        <?= number_format($user['total_visits'] ?? 0) ?></td>
+                                                    <td data-label="Inscription" data-value="<?= $createdTs ?>">
+                                                        <?= $createdTs ? date('d/m/Y', $createdTs) : '-' ?></td>
+                                                    <td data-label="Dernière connexion" data-value="<?= $loginTs ?>">
+                                                        <?= $loginTs ? date('d/m/Y H:i', $loginTs) : '<span style="color:var(--text-3);">Jamais</span>' ?>
+                                                    </td>
                                                 </tr>
                                             <?php endforeach; ?>
                                             <tr class="search-empty">
-                                                <td colspan="6" class="empty-state">Aucun utilisateur ne correspond à cette recherche</td>
+                                                <td colspan="6" class="empty-state">Aucun utilisateur ne correspond à cette
+                                                    recherche</td>
                                             </tr>
                                         <?php else: ?>
                                             <tr>
@@ -2069,9 +3304,9 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             // ===== WALLET CRYPTO =====
             const tokenHoldings = {
                 bitcoin: 0,
-                solana: 1.5,
-                sui: 1720,
-                'usd-coin': 0,
+                solana: 5.9,
+                sui: 0,
+                'usd-coin': 458,
                 'render-token': 0,
             };
 
@@ -2080,7 +3315,7 @@ $planOrder = ['free' => 'Free', 'pro' => 'Pro', 'business' => 'Business', 'premi
             // sui=1620€ à 0.95 l'unité, 
             // btc=0 € à 0 l'unité, 
             // usdc=0 € à 0 l'unité
-            const INITIAL_INVESTMENT = 1956;
+            const INITIAL_INVESTMENT = 1986;
 
             (function renderCrypto() {
                 const container = document.getElementById('crypto-prices');

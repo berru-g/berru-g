@@ -20,11 +20,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       margin: 0 auto;
@@ -34,232 +30,76 @@
       max-width: 1200px;
     }
 
-    h1 {
-      font-size: 1.4rem;
-      margin: 0;
-    }
-
-    h2 {
-      font-size: 1rem;
-      margin: 0 0 12px;
-      color: var(--txt);
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: .85rem;
-    }
+    h1 { font-size: 1.4rem; margin: 0; }
+    h2 { font-size: 1rem; margin: 0 0 12px; color: var(--txt); }
+    .muted { color: var(--muted); font-size: .85rem; }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; margin-bottom: 20px;
     }
 
     button {
-      background: var(--card);
-      color: var(--txt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      cursor: pointer;
-      font-size: .9rem;
+      background: var(--card); color: var(--txt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: .9rem;
     }
+    button:hover { border-color: var(--muted); }
 
-    button:hover {
-      border-color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .kpis {
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      margin-bottom: 14px;
-    }
-
-    .charts {
-      grid-template-columns: repeat(auto-fit, minmax(580px, 4fr));
-      margin-bottom: 14px;
-    }
+    .grid { display: grid; gap: 14px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 14px; }
+    .charts { grid-template-columns: repeat(auto-fit, minmax(580px, 4fr)); margin-bottom: 14px; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
     }
 
-    .kpi .label {
-      font-size: .72rem;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-    }
+    .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .kpi .value { font-size: 1.5rem; font-weight: 700; margin: 4px 0 2px; }
+    .kpi .sub { font-size: .78rem; color: var(--muted); }
 
-    .kpi .value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 4px 0 2px;
-    }
-
-    .kpi .sub {
-      font-size: .78rem;
-      color: var(--muted);
-    }
-
-    .pos {
-      color: var(--green);
-    }
-
-    .neg {
-      color: var(--red);
-    }
-
-    .warn {
-      color: var(--amber);
-    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .warn { color: var(--amber); }
 
     #drop {
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 48px 24px;
-      text-align: center;
-      max-width: 640px;
-      margin: 60px auto;
+      border: 2px dashed var(--border); border-radius: 14px; padding: 48px 24px;
+      text-align: center; max-width: 640px; margin: 60px auto;
       transition: border-color .15s, background .15s;
     }
+    #drop.over { border-color: var(--green); background: rgba(61, 220, 132, .05); }
+    #drop h1 { margin-bottom: 8px; }
+    #drop button { background: var(--green); color: #0d0f12; font-weight: 600; border: none; padding: 10px 20px; }
 
-    #drop.over {
-      border-color: var(--green);
-      background: rgba(61, 220, 132, .05);
-    }
-
-    #drop h1 {
-      margin-bottom: 8px;
-    }
-
-    #drop button {
-      background: var(--green);
-      color: #0d0f12;
-      font-weight: 600;
-      border: none;
-      padding: 10px 20px;
-    }
-
-    details {
-      margin-top: 20px;
-      text-align: left;
-    }
-
+    details { margin-top: 20px; text-align: left; }
     textarea {
-      width: 100%;
-      height: 140px;
-      margin-top: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--txt);
-      font-family: ui-monospace, monospace;
-      font-size: .75rem;
-      padding: 10px;
+      width: 100%; height: 140px; margin-top: 10px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 8px; color: var(--txt);
+      font-family: ui-monospace, monospace; font-size: .75rem; padding: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .82rem;
-    }
-
-    th,
-    td {
-      padding: 7px 9px;
-      text-align: left;
-      white-space: nowrap;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    th, td { padding: 7px 9px; text-align: left; white-space: nowrap; }
     thead th {
-      position: sticky;
-      top: 0;
-      background: var(--card);
-      color: var(--muted);
-      font-weight: 500;
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: var(--card); color: var(--muted);
+      font-weight: 500; border-bottom: 1px solid var(--border);
     }
+    tbody tr { border-bottom: 1px solid rgba(38, 43, 51, .6); }
+    tbody tr:hover { background: rgba(38, 43, 51, .4); }
+    .scroll { max-height: 460px; overflow: auto; }
 
-    tbody tr {
-      border-bottom: 1px solid rgba(38, 43, 51, .6);
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: .72rem; font-weight: 600; }
+    .badge.long { background: rgba(61, 220, 132, .15); color: var(--green); }
+    .badge.short { background: rgba(255, 108, 168, .15); color: var(--pink); }
 
-    tbody tr:hover {
-      background: rgba(38, 43, 51, .4);
-    }
+    svg text { fill: var(--muted); font-size: 10px; }
+    .legend { display: flex; gap: 16px; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 
-    .scroll {
-      max-height: 460px;
-      overflow: auto;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 5px;
-      font-size: .72rem;
-      font-weight: 600;
-    }
-
-    .badge.long {
-      background: rgba(61, 220, 132, .15);
-      color: var(--green);
-    }
-
-    .badge.short {
-      background: rgba(255, 108, 168, .15);
-      color: var(--pink);
-    }
-
-    svg text {
-      fill: var(--muted);
-      font-size: 10px;
-    }
-
-    .legend {
-      display: flex;
-      gap: 16px;
-      font-size: .8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 5px;
-      vertical-align: -1px;
-    }
-
-    #err {
-      color: var(--red);
-      margin-top: 12px;
-    }
-
+    #err { color: var(--red); margin-top: 12px; }
     .tip {
-      position: fixed;
-      pointer-events: none;
-      background: #1c2129;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: .78rem;
-      display: none;
-      z-index: 10;
+      position: fixed; pointer-events: none; background: #1c2129; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: .78rem; display: none; z-index: 10;
     }
   </style>
 </head>
@@ -268,8 +108,7 @@
 
   <div id="drop">
     <h1>Jupiter Perps — Analyse de trades</h1>
-    <p class="muted">Importe le CSV exporté depuis jup.ag pour visualiser PnL, frais, dépôts/retraits et performance.
-    </p>
+    <p class="muted">Importe le CSV exporté depuis jup.ag pour visualiser PnL, frais, dépôts/retraits et performance.</p>
     <button id="pick">Choisir un fichier CSV</button>
     <p class="muted">…ou glisse-dépose le fichier ici</p>
     <details>
@@ -296,9 +135,9 @@
         <div id="cumChart"></div>
       </div>
       <div class="card">
-        <h2>PnL par jour (vs frais)</h2>
+        <h2>PnL net par jour (Gain - Frais)</h2>
         <div class="legend">
-          <span><span class="dot" style="background:var(--green)"></span>PnL brut</span>
+          <span><span class="dot" style="background:var(--green)"></span>PnL Net</span>
           <span><span class="dot" style="background:var(--amber)"></span>Frais</span>
         </div>
         <div id="dayChart"></div>
@@ -331,6 +170,7 @@
               <th>Prix exec.</th>
               <th>Taille</th>
               <th>PnL</th>
+              <th>PnL %</th>
               <th>Frais</th>
               <th>Collatéral</th>
             </tr>
@@ -365,16 +205,16 @@
       if (lines.length < 2) return [];
       const header = parseLine(lines[0]).map(h => h.toLowerCase());
       const idx = name => header.findIndex(h => h.includes(name));
+      
       const iDate = idx("created at"), iTx = idx("transaction id"), iAsset = idx("asset"),
         iPos = idx("position"), iChange = idx("position change"), iOrder = idx("order type"),
         iDW = idx("deposit"), iPrice = idx("execution price"), iSize = idx("trade size"),
         iPnl = idx("profit"), iFee = idx("trade fee"), iLiq = idx("liquidation fee"), iColl = idx("collateral");
-      //const num = s => { if (!s) return 0; const v = parseFloat(s.replace(/[$\s]/g, "").replace(",", ".")); return isNaN(v) ? 0 : v; };
+
       const num = s => {
         if (!s) return 0;
         let t = String(s).replace(/[\s$\u00a0\u202f]/g, "");
         if (t.includes(",") && t.includes(".")) {
-          // décimal = dernier séparateur rencontré
           t = t.lastIndexOf(",") > t.lastIndexOf(".")
             ? t.replace(/\./g, "").replace(",", ".")
             : t.replace(/,/g, "");
@@ -411,6 +251,7 @@
     /* ---------- Formatage ---------- */
     const fmt = (v, d = 2) =>
       (v < 0 ? "-" : "") + "$" + Math.abs(v).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtPct = (v, d = 2) => (v >= 0 ? "+" : "") + v.toFixed(d) + "%";
     const shortDate = d =>
       d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " +
       d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -432,7 +273,7 @@
       return el;
     }
 
-    // Line/area chart générique : series = [{x, y, label}]
+    // Line/area chart générique
     function lineChart(container, series, { color = "var(--green)", area = true, zeroLine = true, h = 260 } = {}) {
       container.innerHTML = "";
       const W = container.clientWidth || 600, P = { l: 56, r: 12, t: 10, b: 26 };
@@ -444,7 +285,6 @@
       const X = i => P.l + (i / Math.max(xs.length - 1, 1)) * (W - P.l - P.r);
       const Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (h - P.t - P.b);
 
-      // grille + axes
       for (let g = 0; g <= 4; g++) {
         const v = y0 + (g / 4) * (y1 - y0);
         svg.appendChild(svgEl("line", { x1: P.l, x2: W - P.r, y1: Y(v), y2: Y(v), stroke: "#262b33", "stroke-dasharray": "3 3" }));
@@ -457,7 +297,7 @@
       if (area && series.length > 1) {
         let d = `M ${X(0)} ${Y(series[0].y)}`;
         series.forEach((p, i) => { if (i) d += ` L ${X(i)} ${Y(p.y)}`; });
-        d += ` L ${X(series.length - 1)} ${Y(0) === undefined ? h - P.b : Y(Math.max(y0, 0))} L ${X(0)} ${Y(Math.max(y0, 0))} Z`;
+        d += ` L ${X(series.length - 1)} ${Y(Math.max(y0, 0))} L ${X(0)} ${Y(Math.max(y0, 0))} Z`;
         const grad = svgEl("linearGradient", { id: "g" + Date.now() });
         grad.innerHTML = `<stop offset="0%" stop-color="${color.startsWith("var") ? "#3ddc84" : color}" stop-opacity=".35"/><stop offset="100%" stop-color="#3ddc84" stop-opacity="0"/>`;
         const defs = svgEl("defs", {}); defs.appendChild(grad); svg.appendChild(defs);
@@ -468,7 +308,6 @@
         fill: "none", stroke: color.startsWith("var") ? "#3ddc84" : color, "stroke-width": 2
       }));
 
-      // hover
       if (series.length) {
         const hover = svgEl("line", { y1: P.t, y2: h - P.b, stroke: "#4a5260", visibility: "hidden" });
         svg.appendChild(hover);
@@ -484,7 +323,7 @@
       container.appendChild(svg);
     }
 
-    // Bar chart : data = [{label, values:[{v, color}]}]
+    // Bar chart
     function barChart(container, data, { h = 260, fmtVal = fmt } = {}) {
       container.innerHTML = "";
       const W = container.clientWidth || 600, P = { l: 56, r: 12, t: 10, b: 30 };
@@ -510,7 +349,15 @@
           const x = P.l + i * slot + slot / 2 - (n * bw) / 2 + j * bw;
           const yTop = Y(Math.max(s.v, 0)), yBot = Y(Math.min(s.v, 0));
           const rect = svgEl("rect", { x, y: yTop, width: bw - 2, height: Math.max(yBot - yTop, 1), rx: 3, fill: s.color });
-          rect.addEventListener("mousemove", e => showTip(e, `<b>${d.label}</b><br>${fmtVal(s.v)}`));
+          
+          rect.addEventListener("mousemove", e => {
+            let tooltipContent = `<b>${d.label}</b><br>${fmtVal(s.v)}`;
+            if (s.pct !== undefined) {
+              tooltipContent += `<br><span class="${cls(s.pct)}">${fmtPct(s.pct)}</span>`;
+            }
+            showTip(e, tooltipContent);
+          });
+          
           rect.addEventListener("mouseleave", hideTip);
           svg.appendChild(rect);
         });
@@ -522,7 +369,7 @@
       container.appendChild(svg);
     }
 
-    // Barres horizontales simples (2 catégories)
+    // Barres horizontales simples
     function hBars(container, items, { h = 200 } = {}) {
       container.innerHTML = "";
       const W = container.clientWidth || 280;
@@ -551,14 +398,22 @@
       document.getElementById("range").textContent =
         trades.length + " transactions · du " + shortDate(trades[0].createdAt) + " au " + shortDate(trades[trades.length - 1].createdAt);
 
-      // Stats
       const closes = trades.filter(t => t.change === "Decrease" && t.pnl !== 0);
       const wins = closes.filter(t => t.pnl > 0);
+      
+      // --- CORRECTION CALCULS ---
+      // PnL Brut total = Somme des profits des clôtures
       const gross = closes.reduce((s, t) => s + t.pnl, 0);
+      
+      // Frais totaux = Somme des frais de TOUTES les transactions (ouverture + clôture) 
+      // C'est plus juste pour le "PnL Net"
       const fees = trades.reduce((s, t) => s + t.fee, 0);
+      
+      // PnL Net = PnL Brut - Frais
+      const net = gross - fees;
+
       const deposits = trades.filter(t => t.dw > 0).reduce((s, t) => s + t.dw, 0);
       const withdrawals = -trades.filter(t => t.dw < 0).reduce((s, t) => s + t.dw, 0);
-      const net = gross - fees;
       const volume = trades.reduce((s, t) => s + t.size, 0);
       const longPnl = closes.filter(t => t.position === "Long").reduce((s, t) => s + t.pnl, 0);
       const shortPnl = closes.filter(t => t.position === "Short").reduce((s, t) => s + t.pnl, 0);
@@ -570,18 +425,26 @@
       const best = closes.reduce((m, t) => (!m || t.pnl > m.pnl) ? t : m, null);
       const worst = closes.reduce((m, t) => (!m || t.pnl < m.pnl) ? t : m, null);
 
-      // KPIs
+      // Calcul des %
+      const capitalBase = deposits - withdrawals;
+      const netPct = capitalBase > 0 ? (net / capitalBase) * 100 : 0;
+      const avgWinPct = avgWin > 0 && capitalBase > 0 ? (avgWin / capitalBase) * 100 : 0;
+      const avgLossPct = avgLoss < 0 && capitalBase > 0 ? (avgLoss / capitalBase) * 100 : 0;
+      const bestPct = best?.pnl > 0 && capitalBase > 0 ? (best.pnl / capitalBase) * 100 : 0;
+      const worstPct = worst?.pnl < 0 && capitalBase > 0 ? (worst.pnl / capitalBase) * 100 : 0;
+
       const kpi = (label, value, sub, color) =>
         `<div class="card kpi"><div class="label">${label}</div><div class="value ${color || ""}">${value}</div><div class="sub">${sub || ""}</div></div>`;
+      
       document.getElementById("kpis").innerHTML = [
         kpi("PnL brut (clôtures)", fmt(gross), closes.length + " clôtures · " + (closes.length ? (wins.length / closes.length * 100).toFixed(0) : 0) + "% win rate", cls(gross)),
         kpi("Frais totaux", fmt(fees), "≈ " + (volume ? (fees / volume * 100).toFixed(3) : 0) + "% du volume", "warn"),
-        kpi("PnL net", fmt(net), "PnL brut − frais", cls(net)),
+        kpi("PnL net", fmt(net), `<span class="${cls(netPct)}">${fmtPct(netPct)}</span> sur capital`, cls(net)),
         kpi("Dépôts / Retraits", fmt(deposits, 0) + " / " + fmt(withdrawals, 0), "Net flux : " + fmt(deposits - withdrawals)),
         kpi("Volume tradé", fmt(volume, 0), ""),
-        kpi("Gain moyen", fmt(avgWin), "par trade gagnant", "pos"),
-        kpi("Perte moyenne", fmt(avgLoss), "par trade perdant", "neg"),
-        kpi("Meilleur / Pire", fmt(best?.pnl || 0) + " / " + fmt(worst?.pnl || 0), best ? shortTx(best.txId) + " / " + shortTx(worst?.txId || "") : ""),
+        kpi("Gain moyen", fmt(avgWin), `<span class="pos">${fmtPct(avgWinPct)}</span> / trade`, "pos"),
+        kpi("Perte moyenne", fmt(avgLoss), `<span class="neg">${fmtPct(avgLossPct)}</span> / trade`, "neg"),
+        kpi("Meilleur / Pire", fmt(best?.pnl || 0) + " / " + fmt(worst?.pnl || 0), `<span class="${cls(bestPct)}">${fmtPct(bestPct)}</span> / <span class="${cls(worstPct)}">${fmtPct(worstPct)}</span>`, ""),
       ].join("");
 
       // PnL cumulé
@@ -599,14 +462,23 @@
         const e = dayMap.get(day) || { pnl: 0, fees: 0 };
         e.pnl += t.pnl; e.fees += t.fee; dayMap.set(day, e);
       }
+      
+      // --- CORRECTION GRAPHIQUE JOUR ---
       barChart(document.getElementById("dayChart"),
-        [...dayMap].map(([day, e]) => ({
-          label: day,
-          values: [
-            { v: Math.round(e.pnl * 100) / 100, color: e.pnl >= 0 ? "var(--green)" : "var(--red)" },
-            { v: Math.round(e.fees * 100) / 100, color: "var(--amber)" },
-          ],
-        })));
+        [...dayMap].map(([day, e]) => {
+          // On calcule le PnL NET du jour (Gain - Frais)
+          const netDay = e.pnl - e.fees;
+          const dayPct = capitalBase > 0 ? (netDay / capitalBase) * 100 : 0;
+          const feePct = capitalBase > 0 ? (e.fees / capitalBase) * 100 : 0;
+          return {
+            label: day,
+            values: [
+              { v: Math.round(netDay * 100) / 100, color: netDay >= 0 ? "var(--green)" : "var(--red)", pct: dayPct },
+              { v: -Math.round(e.fees * 100) / 100, color: "var(--amber)", pct: -feePct }, // Frais en négatif pour la visibilité
+            ],
+          };
+        })
+      );
 
       // Long vs Short
       hBars(document.getElementById("lsChart"), [
@@ -620,13 +492,19 @@
 
       // PnL par trade
       barChart(document.getElementById("tradeChart"),
-        closes.map(t => ({
-          label: shortDate(t.createdAt),
-          values: [{ v: t.pnl, color: t.pnl >= 0 ? "var(--green)" : "var(--red)" }],
-        })));
+        closes.map(t => {
+          const tPct = capitalBase > 0 ? (t.pnl / capitalBase) * 100 : 0;
+          return {
+            label: shortDate(t.createdAt),
+            values: [{ v: t.pnl, color: t.pnl >= 0 ? "var(--green)" : "var(--red)", pct: tPct }],
+          };
+        })
+      );
 
       // Table
-      document.getElementById("tbody").innerHTML = [...trades].reverse().map(t => `<tr>
+      document.getElementById("tbody").innerHTML = [...trades].reverse().map(t => {
+        const tPct = capitalBase > 0 && t.pnl !== 0 ? (t.pnl / capitalBase) * 100 : 0;
+        return `<tr>
     <td class="muted">${shortDate(t.createdAt)}</td>
     <td class="muted" style="font-family:ui-monospace,monospace;font-size:.72rem" title="${t.txId}">${shortTx(t.txId)}</td>
     <td><span class="badge ${t.position.toLowerCase()}">${t.position}</span></td>
@@ -636,9 +514,10 @@
     <td>$${t.price.toFixed(2)}</td>
     <td>${fmt(t.size, 0)}</td>
     <td class="${cls(t.pnl)}" style="font-weight:600">${t.pnl !== 0 ? fmt(t.pnl) : "—"}</td>
+    <td class="${cls(tPct)}">${t.pnl !== 0 ? fmtPct(tPct) : "—"}</td>
     <td class="warn">${fmt(t.fee)}</td>
     <td class="muted">${t.collateral}</td>
-  </tr>`).join("");
+  </tr>`}).join("");
     }
 
     /* ---------- Import ---------- */
